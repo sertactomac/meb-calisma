@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. Sınıf MEB Çalışma Portalı — Korkusuz Konu &amp; Soru Rehberi</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --ink: #172320;
+      --muted: #4b5c56;
+      --primary: #14362c;
+      --primary-mid: #1f5143;
+      --primary-soft: #e6f0ec;
+      --accent: #c58f2f;
+      --accent-soft: #fdf4e2;
+      --accent-border: #e5cb94;
+      --border: #d5dfdb;
+      --radius: 14px;
+      --shadow: 0 3px 14px rgba(20, 54, 44, 0.07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 60px;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .grade-pill {
+      background: var(--accent);
+      color: var(--primary);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .container {
+      max-width: 980px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #225445 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; }
+    .hero p { margin: 0; color: #dbe7e2; font-size: 14.8px; max-width: 720px; }
+
+    .subject-block { margin-bottom: 26px; }
+    .subject-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 12px;
+      padding-left: 10px;
+      border-left: 5px solid var(--accent);
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .topic-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .topic-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .topic-card.soon {
+      background: #fafcfb;
+      border-style: dashed;
+      opacity: 0.78;
+      cursor: default;
+    }
+    .topic-card.soon:hover { transform: none; border-color: var(--border); }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .badge.ready { background: #e8f5ee; color: #1b6f4f; }
+    .badge.soon { background: var(--accent-soft); color: #78530b; }
+    .topic-card h3 { margin: 0 0 6px; font-size: 17px; color: var(--primary); }
+    .topic-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .go-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span>📚 Korkusuz MEB Çalışma Portalı</span>
+      <span class="grade-pill">9. SINIF</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>9. Sınıf — Konu &amp; Sınav Çalışma Sayfaları</h1>
+      <p>Her konu sıfırdan gerçek hayat örnekleriyle, hatırlatmalarla, ipuçlarıyla ve hiç işlem atlamayan aydınlatıcı çözümlerle hazırlanmıştır. Çalışmak istediğin dersi ve konuyu seç!</p>
+    </section>
+
+    <!-- MATEMATİK -->
+    <section class="subject-block">
+      <h2 class="subject-title">📐 9. Sınıf · Matematik</h2>
+      <div class="cards-grid">
+        <a class="topic-card" href="./9-sinif/matematik/fonksiyonlar/">
+          <span class="badge ready">✓ Hazır · 3 Tema · 13 Etkinlik</span>
+          <h3>Fonksiyonlar</h3>
+          <p>Doğrusal fonksiyonlar, mutlak değer fonksiyonları, denklem ve eşitsizlik problemleri + 25/10 Pomodoro zamanlayıcı.</p>
+          <span class="go-link">Çalışmaya Başla →</span>
+        </a>
+        <!-- Yeni Matematik konusu eklemek için üstteki <a> bloğunu kopyalayıp href="./9-sinif/matematik/KONU-ADI/" yapabilirsiniz -->
+      </div>
+    </section>
+
+    <!-- BİYOLOJİ -->
+    <section class="subject-block">
+      <h2 class="subject-title">🧬 9. Sınıf · Biyoloji</h2>
+      <div class="cards-grid">
+        <div class="topic-card soon">
+          <span class="badge soon">Hazırlanıyor</span>
+          <h3>Yakında Eklenecek</h3>
+          <p>Yeni Biyoloji MEB çalışma dosyalarını yüklediğinde buradan <code>9-sinif/biyoloji/DERSISMI/</code> olarak yayınlanacak.</p>
+        </div>
+        <!-- Yeni Biyoloji konusu eklendiğinde üstteki div yerine <a class="topic-card" href="./9-sinif/biyoloji/DERSISMI/"> kullanabilirsiniz -->
+      </div>
+    </section>
+  </main>
+</body>
+</html>

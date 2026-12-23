@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9. Sınıf Fonksiyonlar — MEB 3 Tema Korkusuz Çalışma Sitesi</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --surface-soft: #f7f9f8;
+      --ink: #172320;
+      --muted: #4b5c56;
+      --primary: #14362c;
+      --primary-mid: #1f5143;
+      --primary-soft: #e6f0ec;
+      --accent: #c58f2f;
+      --accent-soft: #fdf4e2;
+      --accent-border: #e5cb94;
+      --blue-soft: #edf4fb;
+      --blue-border: #bed4ec;
+      --blue-ink: #1a3f66;
+      --ok: #1b6f4f;
+      --ok-soft: #eaf6ef;
+      --ok-border: #b3dac5;
+      --warn-soft: #fdf1ef;
+      --warn-border: #ecc2bc;
+      --warn-ink: #7d2f24;
+      --border: #d5dfdb;
+      --radius: 13px;
+      --shadow: 0 2px 10px rgba(20, 54, 44, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0 0 64px;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* Sticky Toolbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(20, 54, 44, 0.97);
+      backdrop-filter: blur(8px);
+      color: #f4f6f5;
+      padding: 10px 16px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.24);
+      background: transparent;
+      color: #eaf0ed;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.12); }
+    .tab-btn.active { background: var(--accent); color: var(--primary); border-color: var(--accent); font-weight: 800; }
+    .toolbar-right { display: flex; align-items: center; gap: 10px; }
+    .progress-wrap { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; }
+    .progress-track { width: 110px; height: 8px; background: rgba(255,255,255,0.22); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
+    .print-btn {
+      border: 1px solid var(--accent);
+      background: var(--primary-mid);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: var(--accent); color: var(--primary); }
+
+    /* Pomodoro Pill, Popover & Toast */
+    .pomo-wrap { position: relative; }
+    .pomo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .pomo-pill:hover { background: rgba(255,255,255,0.18); border-color: var(--accent); }
+    .pomo-pill.running {
+      background: rgba(197, 143, 47, 0.25);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(197, 143, 47, 0.22);
+    }
+    .pomo-pill.break-mode {
+      background: rgba(125, 211, 174, 0.18);
+      border-color: #7dd3ae;
+    }
+    .pomo-pill.finished {
+      background: var(--accent);
+      color: var(--primary);
+      border-color: var(--accent);
+      animation: pomoPulse 1.6s infinite;
+    }
+    @keyframes pomoPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 143, 47, 0.55); }
+      50% { box-shadow: 0 0 0 7px rgba(197, 143, 47, 0); }
+    }
+    .pomo-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 286px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(20, 54, 44, 0.18);
+      z-index: 80;
+    }
+    .pomo-popover.open { display: block; }
+    .pomo-modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .pomo-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .pomo-mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .pomo-display {
+      text-align: center;
+      margin: 12px 0 10px;
+    }
+    .pomo-time {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+    .pomo-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .pomo-alert {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #543b0b;
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 12.4px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .pomo-alert.show { display: block; }
+    .pomo-next-btn {
+      margin-top: 7px;
+      width: 100%;
+      border: none;
+      background: var(--ok);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .pomo-next-btn:hover { filter: brightness(1.07); }
+    .pomo-controls {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .pomo-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .pomo-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      flex: 1.5;
+    }
+    .pomo-btn:hover { filter: brightness(0.96); }
+    .pomo-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pomo-sound-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pomo-toast {
+      display: none;
+      position: fixed;
+      top: 64px;
+      right: 16px;
+      max-width: 310px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--accent);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 28px rgba(20, 54, 44, 0.2);
+      z-index: 90;
+      font-size: 13px;
+    }
+    .pomo-toast.show { display: block; }
+    .pomo-toast-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .pomo-toast-close {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 15px;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .container { max-width: 1040px; margin: 20px auto 0; padding: 0 16px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #225445 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+    .hero p { margin: 0; color: #dbe7e2; font-size: 14.5px; max-width: 790px; }
+
+    /* Themes */
+    .theme-section { margin-bottom: 34px; }
+    .theme-section.hidden { display: none; }
+    .theme-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border-left: 6px solid var(--primary);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .theme-code { font-size: 11.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.6px; }
+    .theme-banner h2 { margin: 2px 0 0; font-size: 20px; color: var(--primary); }
+    .theme-banner p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* Lesson / Real-life Intro Box */
+    .lesson-box {
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+      border: 1.5px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .lesson-title { font-size: 14.5px; font-weight: 800; color: #6b4b0e; margin: 0 0 10px; display: flex; align-items: center; gap: 6px; }
+    .lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .l-card { background: var(--surface); border: 1px solid #eadab7; border-radius: 10px; padding: 11px 13px; font-size: 13.5px; }
+    .l-card strong { color: var(--primary); display: block; margin-bottom: 3px; font-size: 13.8px; }
+    .l-card p { margin: 0; color: var(--muted); }
+    .l-mini-svg { margin-top: 8px; text-align: center; background: #faf9f5; border-radius: 8px; padding: 6px; border: 1px solid #ebe3cf; }
+
+    /* Question Cards */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+      page-break-inside: avoid;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .q-card.done { border-color: var(--ok); background: #f6fcf9; }
+    .q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .q-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: var(--primary); }
+    .q-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 28px; padding: 0 8px;
+      border-radius: 8px; background: var(--primary); color: #fff; font-size: 12.5px; font-weight: 700;
+    }
+    .q-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid #c3d6cf;
+    }
+    .done-label {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      cursor: pointer; padding: 2px 9px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-soft); user-select: none;
+    }
+    .q-card.done .done-label { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+    .done-label input { margin: 0; accent-color: var(--ok); cursor: pointer; }
+
+    .q-text { margin: 4px 0 10px; font-size: 14.8px; }
+    .q-split { display: grid; grid-template-columns: 1fr 290px; gap: 16px; align-items: start; }
+
+    .graph-box { background: #fafbfa; border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+    .graph-box svg { width: 100%; max-width: 280px; height: auto; display: block; margin: 0 auto; }
+    .graph-cap { font-size: 11.5px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .mini-btn {
+      margin-top: 6px; font-size: 11.5px; padding: 4px 9px; border-radius: 6px;
+      border: 1px solid var(--accent-border); background: var(--accent-soft);
+      color: #6b4b0e; font-weight: 700; cursor: pointer;
+    }
+
+    /* 9-Graph Grid */
+    .nine-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .mini-graph-card { background: #fafbfa; border: 1px solid var(--border); border-radius: 10px; padding: 6px; text-align: center; position: relative; }
+    .mini-graph-num {
+      position: absolute; top: 6px; left: 7px;
+      background: var(--primary); color: #fff; font-size: 11px; font-weight: 800;
+      width: 20px; height: 20px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mini-graph-card svg { width: 100%; max-width: 195px; height: auto; display: block; margin: 0 auto; }
+
+    /* Interactive Inputs & Tables */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 10px 0; }
+    .step-box { border: 1px dashed #9fb2ab; border-radius: 8px; padding: 8px 10px; background: #fcfdfd; font-size: 13px; }
+    .step-label { font-size: 11.5px; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
+    .fill-input, .fill-select {
+      width: 100%; border: none; border-bottom: 1.5px solid #cbd6d2;
+      background: transparent; font: inherit; font-size: 13.5px;
+      color: var(--ink); padding: 3px 2px; outline: none;
+    }
+    .fill-select { border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; background: #fff; width: auto; }
+    .fill-input:focus { border-bottom-color: var(--accent); background: #fffdf7; }
+
+    .work-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+    .work-table th { background: var(--primary); color: #fff; padding: 7px 10px; text-align: left; font-weight: 700; }
+    .work-table td { border: 1px solid var(--border); padding: 7px 10px; background: #fcfdfd; vertical-align: middle; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; padding: 8px 10px; background: var(--primary-soft); border-radius: 8px; }
+    .word-pill { background: #fff; border: 1px solid #b6ccc3; color: var(--primary); padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+
+    /* Reminder / Hint / Deep Illuminating Solution Panels */
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .toggle-btn {
+      font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 8px;
+      cursor: pointer; border: 1px solid var(--border); transition: 0.15s ease;
+    }
+    .toggle-btn.rem { background: var(--accent-soft); border-color: var(--accent-border); color: #68480c; }
+    .toggle-btn.hint { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue-ink); }
+    .toggle-btn.sol { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .toggle-panel { display: none; margin-top: 10px; padding: 14px 16px; border-radius: 12px; font-size: 14px; }
+    .toggle-panel.open { display: block; }
+    .rem-panel { background: var(--accent-soft); border: 1px solid var(--accent-border); color: #543b0b; }
+    .hint-panel { background: var(--blue-soft); border: 1px solid var(--blue-border); color: var(--blue-ink); }
+    .sol-panel {
+      background: #f4faf6;
+      border: 1.5px solid var(--ok-border);
+      color: #153528;
+      grid-column: 1 / -1;
+    }
+
+    /* Rich Teaching Components inside .sol-panel */
+    .aha-box {
+      background: #fffbeb;
+      border: 1px solid #f0d48a;
+      border-left: 4px solid #d99b26;
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      color: #4f3909;
+      font-size: 13.8px;
+    }
+    .aha-box strong { color: #785006; }
+    .deep-step {
+      background: #ffffff;
+      border: 1px solid #d3e8dc;
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+    }
+    .deep-step-head {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 14.2px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .math-walk {
+      background: #f7faf8;
+      border: 1px dashed #b9d4c6;
+      border-radius: 7px;
+      padding: 8px 11px;
+      margin: 6px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      color: #122b21;
+    }
+    .math-walk .comment {
+      font-family: "Segoe UI", sans-serif;
+      color: #3f6655;
+      font-size: 12.5px;
+      font-style: italic;
+    }
+    .why-note {
+      display: block;
+      font-size: 13px;
+      color: #1d4e39;
+      background: #eaf6ef;
+      border-left: 3px solid var(--ok);
+      padding: 6px 10px;
+      margin-top: 6px;
+      border-radius: 0 6px 6px 0;
+    }
+    .check-note {
+      display: block;
+      font-size: 12.8px;
+      color: #1a3f66;
+      background: #edf4fb;
+      border-left: 3px solid #3b82f6;
+      padding: 5px 10px;
+      margin-top: 6px;
+      border-radius: 0 6px 6px 0;
+    }
+    .meb-box {
+      background: #14362c;
+      color: #f2f7f5;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin-top: 10px;
+      font-size: 13.2px;
+    }
+    .meb-box strong { color: #f3c669; }
+    .meb-box code { background: rgba(255,255,255,0.13); color: #fff; padding: 1px 5px; border-radius: 4px; }
+
+    .sign-table {
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 13px;
+      background: #fff;
+    }
+    .sign-table td, .sign-table th {
+      border: 1px solid #9ab8a8;
+      padding: 5px 12px;
+      text-align: center;
+    }
+    .sign-table th { background: #e6f0ec; color: var(--primary); }
+
+    .mini-decode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 7px;
+      margin: 8px 0;
+      font-size: 12.8px;
+    }
+    .mini-decode-item {
+      background: #f8fbf9;
+      border: 1px solid #cde0d6;
+      border-radius: 7px;
+      padding: 6px 9px;
+    }
+
+    @media (max-width: 780px) {
+      .q-split { grid-template-columns: 1fr; }
+      .nine-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .nine-grid { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4 portrait; margin: 11mm; }
+    @media print {
+      body { background: #fff; font-size: 9pt; padding: 0; color: #111; }
+      .topbar, .pomo-toast, .actions-row, .mini-btn, .done-label, .toggle-panel { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .theme-section { display: block !important; page-break-before: always; break-before: page; }
+      .theme-section:first-of-type { page-break-before: auto; break-before: auto; }
+      .hero { background: #f2f4f3 !important; color: #111 !important; border: 1.5px solid #222; box-shadow: none; }
+      .hero p { color: #333 !important; }
+      .q-card, .lesson-box, .theme-banner { box-shadow: none !important; border-color: #9ca3af !important; }
+      .q-split { grid-template-columns: 1fr 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-tabs" aria-label="Temalar">
+        <a class="tab-btn" href="../../../" style="text-decoration:none; display:inline-flex; align-items:center;">← Ana Sayfa</a>
+        <button class="tab-btn active" data-filter="all">Tümü</button>
+        <button class="tab-btn" data-filter="tema-1">Tema 1: Doğrusal</button>
+        <button class="tab-btn" data-filter="tema-2">Tema 2: Mutlak Değer</button>
+        <button class="tab-btn" data-filter="tema-3">Tema 3: Problemler</button>
+      </nav>
+      <div class="toolbar-right">
+        <div class="progress-wrap">
+          <span id="progText">0 / 13 tamamlandı</span>
+          <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+        </div>
+        <div class="pomo-wrap" id="pomoWrap">
+          <button class="pomo-pill" id="pomoPill" type="button" aria-expanded="false" title="Pomodoro Çalışma Zamanlayıcısı (25 dk çalış / 10 dk ara)">
+            <span id="pomoPillIcon">🍅</span>
+            <span id="pomoPillTime">25:00</span>
+          </button>
+          <div class="pomo-popover" id="pomoPopover" role="dialog" aria-label="Pomodoro Zamanlayıcısı">
+            <div class="pomo-modes">
+              <button type="button" class="pomo-mode-btn active" id="pomoModeStudy">🍅 Çalışma (25 dk)</button>
+              <button type="button" class="pomo-mode-btn" id="pomoModeBreak">☕ Mola (10 dk)</button>
+            </div>
+            <div class="pomo-display">
+              <div class="pomo-time" id="pomoTimeText">25:00</div>
+              <div class="pomo-sub" id="pomoSubText">Acele yok; kendi hızında odaklan.</div>
+            </div>
+            <div class="pomo-alert" id="pomoAlert">
+              <div id="pomoAlertMsg"></div>
+              <button type="button" class="pomo-next-btn" id="pomoNextBtn"></button>
+            </div>
+            <div class="pomo-controls">
+              <button type="button" class="pomo-btn primary" id="pomoStartBtn">▶ Başlat</button>
+              <button type="button" class="pomo-btn" id="pomoResetBtn">↺ Sıfırla</button>
+            </div>
+            <div class="pomo-footer">
+              <span id="pomoCountText" title="Tamamlanan 25 dakikalık çalışma turları">🍅 Bugün: 0 tur</span>
+              <button type="button" class="pomo-sound-btn" id="pomoSoundBtn">🔔 Ses Açık</button>
+            </div>
+          </div>
+        </div>
+        <button class="print-btn" onclick="window.print()">Yazdır (A4)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="pomo-toast" id="pomoToast" role="status" aria-live="polite">
+    <div class="pomo-toast-head">
+      <span id="pomoToastTitle">Süre Tamamlandı</span>
+      <button type="button" class="pomo-toast-close" id="pomoToastClose" aria-label="Kapat">✕</button>
+    </div>
+    <div id="pomoToastBody"></div>
+    <button type="button" class="pomo-next-btn" id="pomoToastNextBtn"></button>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <span class="hero-tag">MEB RESMÎ 9. SINIF ÇALIŞMA DOSYALARI &amp; CEVAP ANAHTARI UYUMLU</span>
+      <h1>Fonksiyonlar: Hiç Bilmeyene Sıfırdan, Aydınlatarak Anlatım</h1>
+      <p>Acele yok, atlanan işlem yok. Her temanın başında konuyu günlük hayattan kavra; sorularda takıldığında <strong>Hatırlatma → İpucu → Aydınlatıcı Çözüm</strong> sırasıyla git. Çözümlerde hem <em>“Neden böyle yaptık?”</em> mantığını hem de MEB'in sınavda tam puan verdiği resmî yazımı göreceksin.</p>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TEMA 1: MAT.9.2.1 — DOĞRUSAL FONKSİYONLAR                  -->
+    <!-- ========================================================== -->
+    <section id="tema-1" class="theme-section">
+      <div class="theme-banner">
+        <div>
+          <div class="theme-code">TEMA 1 · MAT.9.2.1</div>
+          <h2>Doğrusal Fonksiyonlar: Sabit Hızla Değişim</h2>
+        </div>
+        <p>Referans <code>f(x) = x</code> ve türetilen <code>g(x) = a·f(x ± r) ± k</code></p>
+      </div>
+
+      <div class="lesson-box">
+        <div class="lesson-title">🌱 Başlamadan Önce: Hiç Bilmeyen Biri İçin Fonksiyon Nedir?</div>
+        <div class="lesson-grid">
+          <div class="l-card">
+            <strong>1. Fonksiyon = Meyve Sıkacağı</strong>
+            <p>Üstten <strong>girdi (<code>x</code>)</strong> atarsın, içeride bir kural çalışır, alttan tek bir <strong>çıktı (<code>f(x)</code>)</strong> akar. <code>f(x)</code> korkutucu bir çarpma işlemi değildir; sadece “<code>x</code> attığımda çıkan sonuç” demektir!</p>
+          </div>
+          <div class="l-card">
+            <strong>2. Doğrusal = Hep Aynı Adımla Giden</strong>
+            <p>Kumbaranda <strong>60 TL</strong> var ve her gün <strong>10 TL</strong> atıyorsun. 1. gün 70, 2. gün 80, 3. gün 90... Artış hiç şaşmadığı için noktaları birleştirince <strong>dümdüz bir çizgi (doğru)</strong> çıkar.</p>
+          </div>
+          <div class="l-card">
+            <strong>3. Eğim = Merdivenin Dikliği</strong>
+            <p>Sağa 1 adım attığında kaç basamak çıkıyorsun (<code>+</code>) veya iniyorsun (<code>−</code>)? Sayı büyüdükçe merdiven duvara (<code>y</code> eksenine) yaklaşır, dikleşir.</p>
+          </div>
+          <div class="l-card">
+            <strong>4. Korkutan Kelimeler Sözlüğü</strong>
+            <p><strong>Tanım kümesi:</strong> Girebilen <code>x</code>'ler · <strong>Görüntü kümesi:</strong> Çıkabilen sonuçlar · <strong>Sıfırı:</strong> Sonucu <code>0</code> yapan <code>x</code> · <strong>Bire bir:</strong> İki farklı girdinin asla aynı sonucu vermemesi.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- T1-S1: Söğüt Fidanı -->
+      <article class="q-card" data-qid="t1q1">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">1.1</span> Söğüt Ağacı Fidanı</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.1 · s. 2</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <div class="q-split">
+          <div>
+            <p class="q-text"><strong>60 cm</strong> uzunluğundaki bir söğüt ağacı fidanı, dikildiği andan itibaren <strong>100 gün</strong> boyunca her gün <strong>0,4 cm</strong> uzamıştır. Zamana (gün) bağlı boyu veren fonksiyon <code>f</code> ise:<br>a) Tanım ve görüntü kümelerini belirterek cebirsel kuralını yaz. b) Grafiğini çiz. c) Bire bir olup olmadığını incele.</p>
+            <div class="steps-grid">
+              <div class="step-box"><div class="step-label">a) Kural &amp; Kümeler</div><input class="fill-input" placeholder="f(x) = ... | Tanım / Görüntü..." /></div>
+              <div class="step-box"><div class="step-label">c) Bire Bir mi?</div><input class="fill-input" placeholder="Evet/Hayır, çünkü..." /></div>
+            </div>
+            <div class="actions-row">
+              <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+              <button class="toggle-btn hint" onclick="togglePanel(this,'hint')">💡 İpucu</button>
+              <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+            </div>
+            <div class="toggle-panel rem-panel"><strong>Kalıp:</strong> <code>Boy = (1 gündeki uzama × gün sayısı) + Başlangıç boyu</code>. Köşeli parantez <code>[a, b]</code> uç sayıların da dahil olduğunu gösterir.</div>
+            <div class="toggle-panel hint-panel">Fidan dikildiği an <code>x = 0</code>. gündür. Son gün ise <code>x = 100</code>. gündür. 100 günde toplam kaç cm uzadığını bulup 60'a ekle!</div>
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 250 185" aria-label="Söğüt fidanı grafiği">
+              <g stroke="#e3e9e6" stroke-width="1">
+                <line x1="40" y1="30" x2="220" y2="30"/><line x1="40" y1="60" x2="220" y2="60"/>
+                <line x1="40" y1="90" x2="220" y2="90"/><line x1="40" y1="120" x2="220" y2="120"/>
+                <line x1="85" y1="25" x2="85" y2="150"/><line x1="130" y1="25" x2="130" y2="150"/>
+                <line x1="175" y1="25" x2="175" y2="150"/><line x1="220" y1="25" x2="220" y2="150"/>
+              </g>
+              <line x1="40" y1="150" x2="232" y2="150" stroke="#14362c" stroke-width="1.5"/>
+              <line x1="40" y1="18" x2="40" y2="150" stroke="#14362c" stroke-width="1.5"/>
+              <text x="202" y="178" font-size="9" fill="#14362c" font-weight="bold">x (gün)</text>
+              <text x="8" y="23" font-size="9" fill="#14362c" font-weight="bold">y (cm)</text>
+              <g font-size="8.5" fill="#4b5c56">
+                <text x="34" y="163">0</text><text x="124" y="163">50</text><text x="211" y="163">100</text>
+                <text x="20" y="93">60</text><text x="20" y="63">80</text><text x="15" y="33">100</text>
+              </g>
+              <g id="t1q1-sol" style="display:none">
+                <line x1="40" y1="30" x2="220" y2="30" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1"/>
+                <line x1="220" y1="30" x2="220" y2="150" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1"/>
+                <line x1="40" y1="90" x2="220" y2="30" stroke="#c58f2f" stroke-width="2.8"/>
+                <circle cx="40" cy="90" r="4" fill="#14362c"/>
+                <circle cx="220" cy="30" r="4" fill="#14362c"/>
+                <text x="46" y="86" font-size="8.5" fill="#14362c" font-weight="bold">(0, 60)</text>
+                <text x="166" y="25" font-size="8.5" fill="#14362c" font-weight="bold">(100, 100)</text>
+              </g>
+            </svg>
+            <div class="graph-cap">Zamana göre fidan boyu</div>
+            <button class="mini-btn" onclick="toggleSvg('t1q1-sol', this)">Doğruyu Göster</button>
+          </div>
+
+          <!-- FULL WIDTH DEEP SOLUTION -->
+          <div class="toggle-panel sol-panel">
+            <div class="aha-box">
+              <strong>💡 Aydınlanma Anı (Büyük Resim):</strong> Formül ezberleme! Kendine tek tek günleri sor: Fidan toprağa konduğu an (0. gün) boyu kaç? <strong>60 cm</strong>. 1 gün geçince? <code>60 + 0,4</code>. 2 gün geçince? <code>60 + 0,4 + 0,4</code> (yani <code>2 tane 0,4</code>). O zaman <strong><code>x</code> gün geçince</strong> boyu: başlangıçtaki <code>60</code> artı <code>x tane 0,4</code> olur! İşte fonksiyon dediğin şey tam olarak bu cümlenin kısaltmasıdır.
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 1 (a şıkkı)</span> Tanım Kümesi, Görüntü Kümesi ve Kuralı Kuralım</div>
+              <p style="margin:4px 0">Önce <strong>“Makineye hangi sayıları atabiliyoruz?”</strong> sorusunu cevaplayalım (buna <em>Tanım Kümesi</em> denir):</p>
+              <div class="math-walk">
+                İlk an (dikildiği an): x = 0. gün<br>
+                Son an (takibin bittiği gün): x = 100. gün<br>
+                Tanım Kümesi = [0, 100]  <span class="comment">← Köşeli parantez [ ] kullandık çünkü 0. gün ve 100. gün de dahil!</span>
+              </div>
+              <p style="margin:6px 0 4px">Şimdi <strong>“Makineden hangi boylar çıkabilir?”</strong> sorusuna bakalım (buna <em>Görüntü Kümesi</em> denir):</p>
+              <div class="math-walk">
+                x = 0 koyarsak (en kısa hâli)   → 0,4 · 0 + 60   = 0 + 60  = 60 cm<br>
+                x = 100 koyarsak (en uzun hâli) → 0,4 · 100 + 60 = 40 + 60 = 100 cm  <span class="comment">(0,4 ile 100'ü çarpınca virgül kayar, 40 olur)</span><br>
+                Görüntü Kümesi = [60, 100]
+              </div>
+              <span class="why-note"><strong>🧠 Neden <code>f : [0, 100] → [60, 100]</code> yazıyoruz?</strong> Buradaki ok (<code>→</code>) “dönüştürür” demektir: <em>“f fonksiyonu 0 ile 100 arasındaki günleri alır, 60 ile 100 arasındaki santimetrelere dönüştürür.”</em></span>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 2 (b şıkkı)</span> Grafiği Hiç Korkmadan Çizelim</div>
+              <p style="margin:4px 0">Bir doğru parçası çizmek için <strong>sadece başlangıç ve bitiş noktasını</strong> bulup cetvelle birleştirmek yeterlidir:</p>
+              <div class="math-walk">
+                Başlangıç noktası: x = 0 iken y = 60   → Dikey eksende 60'ı işaretle: (0, 60)<br>
+                Bitiş noktası    : x = 100 iken y = 100 → Sağa 100, yukarı 100 git, işaretle: (100, 100)
+              </div>
+              <span class="why-note"><strong>🧠 Dikkat:</strong> Çizginin uçlarına sonsuza giden ok koymuyoruz! Çünkü fidanı 0'dan önce veya 100. günden sonra ölçmedik; grafik sadece iki nokta arasındaki doğru parçasıdır.</span>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 3 (c şıkkı)</span> Bire Bir mi? (Hem Mantığı Hem MEB İspatı)</div>
+              <p style="margin:4px 0"><strong>Günlük hayat mantığı:</strong> Fidan her gün 0,4 cm uzuyor, hiç durmuyor. O hâlde 10. gündeki boyuyla 25. gündeki boyu aynı olabilir mi? <strong>İmkânsız!</strong> Her günün boyu kendine özeldir; yani <strong>bire birdir</strong>.</p>
+              <p style="margin:6px 0 4px"><strong>MEB sınavında harfli ispat nasıl yapılır?</strong> “Diyelim ki <code>a</code>. gün ile <code>b</code>. günde boylar aynı çıkmış olsun (<code>f(a) = f(b)</code>). Bakalım <code>a</code> ile <code>b</code> farklı günler olabiliyor mu?”</p>
+              <div class="math-walk">
+                f(a) = f(b)                  <span class="comment">← İki günde boy eşit olsun dedik</span><br>
+                0,4·a + 60 = 0,4·b + 60      <span class="comment">← Kuralda x yerine bir a, bir b yazdık</span><br>
+                0,4·a = 0,4·b                <span class="comment">← İki taraftan da 60'ı sildik (çıkardık)</span><br>
+                a = b                        <span class="comment">← İki tarafı da 0,4'e böldük</span>
+              </div>
+              <span class="why-note"><strong>🧠 Aydınlanma:</strong> Boyların eşit çıkması için <code>a = b</code> (yani aynı gün!) olmak zorundaymış. İki farklı günde aynı boy çıkamadığı için fonksiyon kesinlikle <strong>bire birdir</strong>.</span>
+            </div>
+
+            <div class="meb-box">
+              <strong>📝 Sınavda Tam Puan Yazımı (MEB Anahtarı):</strong><br>
+              • a) Tanım kümesi: <code>[0, 100]</code>, Görüntü kümesi: <code>[60, 100]</code> · <code>f : [0, 100] → [60, 100]</code>, <code>f(x) = 0,4x + 60</code><br>
+              • c) <code>∀a, b ∈ [0, 100]</code> için <code>f(a) = f(b) ⇒ 0,4a + 60 = 0,4b + 60 ⇒ 0,4a = 0,4b ⇒ a = b</code> olduğundan bire birdir.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T1-S2: Referansla Karşılaştırma -->
+      <article class="q-card" data-qid="t1q2">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">1.2</span> Referans f(x) = x ile Eğim Karşılaştırması</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.1 · s. 3</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <div class="q-split">
+          <div>
+            <p class="q-text">Gerçek sayılarda tanımlı <code>g(x) = −3x</code>, <code>h(x) = (3/2)x</code>, <code>k(x) = 4x</code> ve <code>m(x) = (1/3)x</code> fonksiyonlarının:<br>a) <code>f(x) = x</code> referans grafiğinden yararlanarak grafiklerini çiz.<br>b) Eğimlerini bul ve <code>f(x) = x</code> grafiğiyle (y eksenine yakınlık açısından) karşılaştır.</p>
+            <div class="steps-grid">
+              <div class="step-box"><div class="step-label">Eğimler</div><input class="fill-input" placeholder="g:..., h:..., k:..., m:..." /></div>
+              <div class="step-box"><div class="step-label">y Eksenine Daha Yakın / Uzak</div><input class="fill-input" placeholder="Yakın: ... | Uzak: ..." /></div>
+            </div>
+            <div class="actions-row">
+              <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+              <button class="toggle-btn hint" onclick="togglePanel(this,'hint')">💡 İpucu</button>
+              <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+            </div>
+            <div class="toggle-panel rem-panel"><code>y = a·x</code> biçimindeki (yanında <code>+ b</code> olmayan) tüm doğrular merkezden, yani <strong><code>O(0, 0)</code></strong> noktasından geçer. Eğim doğrudan <code>x</code>'in önündeki <code>a</code> sayısıdır.</div>
+            <div class="toggle-panel hint-panel">Kesirli olanlarda tam sayı çıkacak bir <code>x</code> seç! Örneğin <code>h(x) = (3/2)x</code> için <code>x = 2</code> seçersen 2'ler sadeleşir, <code>y = 3</code> çıkar! <code>m(x) = (1/3)x</code> için <code>x = 3</code> seçersen <code>y = 1</code> çıkar!</div>
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 250 210" aria-label="Referans ve diğer doğrular">
+              <g stroke="#e3e9e6" stroke-width="1">
+                <line x1="41" y1="25" x2="209" y2="25"/><line x1="41" y1="45" x2="209" y2="45"/><line x1="41" y1="65" x2="209" y2="65"/><line x1="41" y1="85" x2="209" y2="85"/>
+                <line x1="41" y1="125" x2="209" y2="125"/><line x1="41" y1="145" x2="209" y2="145"/><line x1="41" y1="165" x2="209" y2="165"/><line x1="41" y1="185" x2="209" y2="185"/>
+                <line x1="41" y1="25" x2="41" y2="185"/><line x1="69" y1="25" x2="69" y2="185"/><line x1="97" y1="25" x2="97" y2="185"/>
+                <line x1="153" y1="25" x2="153" y2="185"/><line x1="181" y1="25" x2="181" y2="185"/><line x1="209" y1="25" x2="209" y2="185"/>
+              </g>
+              <line x1="30" y1="105" x2="220" y2="105" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="125" y1="15" x2="125" y2="195" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="41" y1="165" x2="209" y2="45" stroke="#14362c" stroke-width="2" stroke-dasharray="4 2"/>
+              <text x="200" y="42" font-size="8.5" fill="#14362c" font-weight="bold">f(x)=x</text>
+              <g id="t1q2-sol" style="display:none">
+                <line x1="97" y1="185" x2="153" y2="25" stroke="#b91c1c" stroke-width="2"/><text x="155" y="29" font-size="8.5" fill="#b91c1c" font-weight="bold">k=4x</text>
+                <line x1="88" y1="25" x2="162" y2="185" stroke="#7c3aed" stroke-width="2"/><text x="68" y="24" font-size="8.5" fill="#7c3aed" font-weight="bold">g=-3x</text>
+                <line x1="50" y1="185" x2="200" y2="25" stroke="#0369a1" stroke-width="2"/><text x="188" y="22" font-size="8.5" fill="#0369a1" font-weight="bold">h=3x/2</text>
+                <line x1="41" y1="125" x2="209" y2="85" stroke="#c58f2f" stroke-width="2"/><text x="188" y="81" font-size="8.5" fill="#9a6e1d" font-weight="bold">m=x/3</text>
+              </g>
+            </svg>
+            <div class="graph-cap">Kesik çizgi: f(x) = x</div>
+            <button class="mini-btn" onclick="toggleSvg('t1q2-sol', this)">4 Doğruyu Göster</button>
+          </div>
+
+          <div class="toggle-panel sol-panel">
+            <div class="aha-box">
+              <strong>💡 Aydınlanma Anı (Duvara Dayalı Merdiven):</strong> Dikey <code>y</code> eksenini <strong>duvar</strong>, yatay <code>x</code> eksenini <strong>yer (zemin)</strong> gibi hayal et! Referans doğrumuz <code>f(x) = x</code> tam ortadan (45 dereceyle) gider ve eğimi <strong>1</strong>'dir. Eğer eğimin sayıca büyüklüğü (işaretsiz hâli) <strong>1'den büyükse</strong> merdiven dikleşir ve <strong>duvara (y eksenine) yaklaşır</strong>. Eğer <strong>1'den küçük basit kesirse (1/3 gibi)</strong> merdiven yere yatar ve <strong>duvardan (y ekseninden) uzaklaşır!</strong>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 1 (a şıkkı)</span> Her Doğru İçin Akıllı Birer Nokta Seçip Çizelim</div>
+              <p style="margin:4px 0">Hepsi zaten <code>(0, 0)</code> merkezinden geçiyor. Bize her biri için sadece <strong>ikinci bir nokta</strong> lazım (kesirlerle uğraşmamak için paydadaki sayıyı veriyoruz!):</p>
+              <div class="math-walk">
+                • g(x) = −3x    → x = 1 koyalım: g(1) = −3·1 = −3      → (0,0) ile (1, −3)'ü birleştir!<br>
+                • h(x) = (3/2)x → x = 2 koyalım: h(2) = (3/2)·2 = 3    → (0,0) ile (2, 3)'ü birleştir!<br>
+                • k(x) = 4x     → x = 1 koyalım: k(1) = 4·1 = 4        → (0,0) ile (1, 4)'ü birleştir!<br>
+                • m(x) = (1/3)x → x = 3 koyalım: m(3) = (1/3)·3 = 1    → (0,0) ile (3, 1)'i birleştir!
+              </div>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 2 (b şıkkı)</span> Eğimleri Okuyalım ve Duvara (y Eksenine) Yakınlığı Yorumlayalım</div>
+              <p style="margin:4px 0"><code>y = a·x</code> kuralında <code>x</code>'in önündeki katsayı doğrudan eğimdir:</p>
+              <div class="math-walk">
+                g'nin eğimi = −3   → İşaretsiz büyüklüğü |−3| = 3   (1'den büyük → dikleşir, y eksenine yakın!)<br>
+                h'nin eğimi = 3/2  → 3'ün yarısı = 1,5              (1'den büyük → dikleşir, y eksenine yakın!)<br>
+                k'nin eğimi = 4    → Büyüklüğü 4                    (1'den büyük → en dik olanı, y eksenine en yakın!)<br>
+                m'nin eğimi = 1/3  → 1'in üçte biri ≈ 0,33          (1'den küçük → yatıklaşır, y eksenine uzak!)
+              </div>
+              <span class="why-note"><strong>🧠 Neden <code>g(x) = −3x</code> eksi olduğu hâlde <code>y</code> eksenine daha yakın?</strong> Çünkü eksi işareti merdiveni sadece diğer tarafa (sol yukarıdan sağ aşağıya) yaslar; dikliğini bozmaz! 1 adım yana gidince 3 basamak birden indiği için hâlâ çok diktir.</span>
+            </div>
+
+            <div class="meb-box">
+              <strong>📝 Sınavda Tam Puan Yazımı (MEB Anahtarı):</strong><br>
+              • <code>g</code>'nin eğimi <code>−3</code>, <code>h</code>'nin eğimi <code>3/2</code>, <code>k</code>'nin eğimi <code>4</code>, <code>m</code>'nin eğimi <code>1/3</code>'tür.<br>
+              • <strong>g, h ve k</strong> fonksiyonlarının grafiği, <code>f</code> fonksiyonunun grafiğine göre <strong>y eksenine daha yakındır</strong>.<br>
+              • <strong>m</strong> fonksiyonunun grafiği, <code>f</code> fonksiyonunun grafiğine göre <strong>y eksenine daha uzaktır</strong>.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T1-S3: 9 Linear Graphs -->
+      <article class="q-card" data-qid="t1q3">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">1.3</span> 9 Grafikte Doğru Avı (1–9)</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.1 · s. 4</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <p class="q-text">Aşağıdaki 9 doğrusal grafiği inceleyip her sorunun cevabı olan numaraları yaz (aynı numara birden fazla sorunun cevabı olabilir):</p>
+        <div id="linear-nine" class="nine-grid"></div>
+        <div class="steps-grid">
+          <div class="step-box"><div class="step-label">a) Eğimi −1 olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+          <div class="step-box"><div class="step-label">b) Eğimi 1 olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+          <div class="step-box"><div class="step-label">c) Artan olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+          <div class="step-box"><div class="step-label">ç) Azalan olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+          <div class="step-box"><div class="step-label">d) Bire bir olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+        </div>
+        <div class="actions-row">
+          <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+          <button class="toggle-btn hint" onclick="togglePanel(this,'hint')">💡 İpucu</button>
+          <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+        </div>
+        <div class="toggle-panel rem-panel"><strong>Merdiven Kuralı:</strong> Grafik üzerinde bilinen bir noktadan diğerine giderken <code>(Yukarı/Aşağı adım) ÷ (Sağa adım)</code> sana eğimi verir! Yukarıysa <code>+</code>, aşağıysa <code>−</code>.</div>
+        <div class="toggle-panel hint-panel">Türkçe okur gibi <strong>soldan sağa</strong> bak: Çizgi tırmanıyorsa <strong>artan</strong>, iniyorsa <strong>azalan</strong>. Sağa 1 kare gidince tam 1 kare çıkıyorsa eğim <code>1</code>, 1 kare iniyorsa eğim <code>−1</code>!</div>
+
+        <div class="toggle-panel sol-panel">
+          <div class="aha-box">
+            <strong>💡 Aydınlanma Anı:</strong> Şıklara atlamadan önce 9 kutunun tamamının “kimlik kartını” 5 saniyelik <strong>Sağa yürü → Yukarı mı aşağı mı?</strong> yöntemiyle çıkaralım. Bir noktadan hep <strong>sağa doğru</strong> diğer noktaya yürüyoruz:
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 1</span> 9 Grafiğin Tek Tek Röntgeni</div>
+            <div class="mini-decode-grid">
+              <div class="mini-decode-item"><strong>① g:</strong> (0,0)'dan (1,2)'ye → Sağa 1, <strong>yukarı 2</strong> → Eğim = <code>2/1 = +2</code> (Artan)</div>
+              <div class="mini-decode-item"><strong>② h:</strong> (−2,1)'den (0,0)'a → Sağa 2, <strong>aşağı 1</strong> → Eğim = <code>−1/2</code> (Azalan)</div>
+              <div class="mini-decode-item"><strong>③ k:</strong> (−1,1)'den (0,0)'a → Sağa 1, <strong>aşağı 1</strong> → Eğim = <code>−1/1 = −1</code> (Azalan)</div>
+              <div class="mini-decode-item"><strong>④ l:</strong> (−2,0)'dan (0,2)'ye → Sağa 2, <strong>yukarı 2</strong> → Eğim = <code>2/2 = +1</code> (Artan)</div>
+              <div class="mini-decode-item"><strong>⑤ m:</strong> (0,0)'dan (1,3)'e → Sağa 1, <strong>yukarı 3</strong> → Eğim = <code>3/1 = +3</code> (Artan)</div>
+              <div class="mini-decode-item"><strong>⑥ n:</strong> (0,0)'dan (2,1)'e → Sağa 2, <strong>yukarı 1</strong> → Eğim = <code>+1/2</code> (Artan)</div>
+              <div class="mini-decode-item"><strong>⑦ s:</strong> (0,−3)'ten (2,0)'a → Sağa 2, <strong>yukarı 3</strong> → Eğim = <code>+3/2</code> (Artan)</div>
+              <div class="mini-decode-item"><strong>⑧ t:</strong> (−1,0)'dan (0,1)'e → Sağa 1, <strong>yukarı 1</strong> → Eğim = <code>1/1 = +1</code> (Artan)</div>
+              <div class="mini-decode-item"><strong>⑨ v:</strong> (−2,0)'dan (0,−2)'ye → Sağa 2, <strong>aşağı 2</strong> → Eğim = <code>−2/2 = −1</code> (Azalan)</div>
+            </div>
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 2</span> Şimdi Şıkları Toplamak Çocuk Oyuncağı!</div>
+            <p style="margin:4px 0">Yukarıdaki röntgen tablosundan doğrudan seçiyoruz:</p>
+            <div class="math-walk">
+              a) Eğimi −1 olanlar : 3 ve 9<br>
+              b) Eğimi 1 olanlar  : 4 ve 8<br>
+              c) Artan olanlar    : 1, 4, 5, 6, 7 ve 8  <span class="comment">(Eğimi + olan, yani yukarı tırmananların hepsi)</span><br>
+              ç) Azalan olanlar   : 2, 3 ve 9           <span class="comment">(Eğimi − olan, yani aşağı inenlerin hepsi)</span><br>
+              d) Bire bir olanlar : 1, 2, 3, 4, 5, 6, 7, 8 ve 9 (HEPSİ!)
+            </div>
+            <span class="why-note"><strong>🧠 Neden 9'unun tamamı bire bir?</strong> Bir doğrunun bire bir olmaması için dümdüz yatay (sabit, eğimi 0) olması gerekir ki aynı <code>y</code> yüksekliğinde bir sürü <code>x</code> olsun. Buradaki 9 doğrudan hiçbiri yatay değil; yatay cetveli nereye koyarsan koy her grafiği tek noktada keser!</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- T1-S4: Worksheet 1 Fill in the blanks -->
+      <article class="q-card" data-qid="t1q4">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">1.4</span> Çalışma Kâğıdı 1: Sembolleri Türkçeye Çevirme</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.1 · s. 6</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <div class="word-bank">
+          <span class="word-pill">sıfırı</span><span class="word-pill">artan</span><span class="word-pill">azalan</span>
+          <span class="word-pill">sabit</span><span class="word-pill">bire bir</span><span class="word-pill">doğrusal</span>
+          <span class="word-pill">maksimum</span><span class="word-pill">minimum</span>
+        </div>
+        <div class="q-text">
+          <p><strong>a)</strong> <code>∀ a, b ∈ ℝ</code> için <code>a &lt; b</code> iken <code>f(a) &lt; f(b)</code> oluyorsa <code>f</code> gerçek sayılarda <select class="fill-select"><option>seç...</option><option>artan</option><option>azalan</option><option>sabit</option><option>bire bir</option><option>doğrusal</option><option>sıfırı</option></select> fonksiyondur.</p>
+          <p><strong>b)</strong> <code>∀ a, b ∈ ℝ</code> için <code>a &lt; b</code> iken <code>f(a) &gt; f(b)</code> oluyorsa <code>f</code> gerçek sayılarda <select class="fill-select"><option>seç...</option><option>artan</option><option>azalan</option><option>sabit</option><option>bire bir</option><option>doğrusal</option><option>sıfırı</option></select> fonksiyondur.</p>
+          <p><strong>c)</strong> <code>f(x) = ax + b</code>'de <code>a = 0</code> için <code>f(x) = b</code> şeklinde tanımlı fonksiyona <select class="fill-select"><option>seç...</option><option>artan</option><option>azalan</option><option>sabit</option><option>bire bir</option><option>doğrusal</option><option>sıfırı</option></select> fonksiyon denir.</p>
+          <p><strong>ç)</strong> Tanım kümesinde farklı <code>x</code> değerlerine karşılık gelen <code>f(x)</code> değerleri birbirinden farklı ise <code>f</code> <select class="fill-select"><option>seç...</option><option>artan</option><option>azalan</option><option>sabit</option><option>bire bir</option><option>doğrusal</option><option>sıfırı</option></select> fonksiyondur.</p>
+          <p><strong>d)</strong> Gerçek sayılarda <code>f(x) = x</code> şeklinde tanımlı <code>f</code> fonksiyonu bir <select class="fill-select"><option>seç...</option><option>artan</option><option>azalan</option><option>sabit</option><option>bire bir</option><option>doğrusal</option><option>sıfırı</option></select> fonksiyondur.</p>
+          <p><strong>e)</strong> <code>f(x) = 0</code> eşitliğini sağlayan <code>x</code> değerine fonksiyonun <select class="fill-select"><option>seç...</option><option>artan</option><option>azalan</option><option>sabit</option><option>bire bir</option><option>doğrusal</option><option>sıfırı</option></select> denir.</p>
+        </div>
+        <div class="actions-row">
+          <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+          <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+        </div>
+        <div class="toggle-panel rem-panel">Ters A harfi (<code>∀</code>) sadece <strong>“her / hangi sayıyı seçersen seç”</strong> demektir! <code>∈ ℝ</code> ise <strong>“gerçek sayılardan”</strong> demektir. Sembollerden korkma, yerine <code>a = 2</code> ve <code>b = 5</code> koyup oku!</div>
+        <div class="toggle-panel sol-panel">
+          <div class="aha-box">
+            <strong>💡 Aydınlanma Anı:</strong> Matematikçiler uzun Türkçe cümle yazmaya üşendikleri için sembol kullanır. Harflerin yerine <code>a = 2</code>, <code>b = 5</code> koyduğunda bütün gizem dağılır:
+          </div>
+          <div class="deep-step">
+            <p style="margin:4px 0"><strong>a) <code>artan</code>:</strong> <code>2 &lt; 5</code> iken sonuç da <code>f(2) &lt; f(5)</code> oluyorsa (yani gün ilerledikçe boy da uzuyorsa; eşitsizlik yön değiştirmiyorsa) fonksiyon <strong>artan</strong>dır.</p>
+            <p style="margin:6px 0"><strong>b) <code>azalan</code>:</strong> <code>2 &lt; 5</code> iken sonuç tam tersine <code>f(2) &gt; f(5)</code> oluyorsa (yani 2. saatteki mum boyu 5. saattekinden büyükse; süre artarken boy küçülüyorsa) fonksiyon <strong>azalan</strong>dır.</p>
+            <p style="margin:6px 0"><strong>c) <code>sabit</code>:</strong> <code>f(x) = ax + b</code> kuralında <code>a = 0</code> olursa <code>0·x</code> yok olur, geriye sadece <code>f(x) = b</code> kalır. İçine ne atarsan at hep aynı sayıyı verir (örneğin sınırsız internet paketi: kaç GB harcarsan harca fatura hep 250 TL!). Buna <strong>sabit</strong> fonksiyon denir.</p>
+            <p style="margin:6px 0"><strong>ç) <code>bire bir</code>:</strong> TC kimlik numarası gibi! İki ayrı kişinin (farklı <code>x</code>'lerin) numarası (çıktısı <code>f(x)</code>) asla aynı çıkmıyorsa <strong>bire bir</strong>dir.</p>
+            <p style="margin:6px 0"><strong>d) <code>doğrusal</code>:</strong> <code>f(x) = x</code> (ne girerse o çıkar) tüm düz çizgi fonksiyonların atası olan referans <strong>doğrusal</strong> fonksiyondur.</p>
+            <p style="margin:6px 0"><strong>e) <code>sıfırı</code>:</strong> Depodaki suyu bitiren (<code>0</code> yapan) saat gibi; sonucu <code>0</code> yapan <code>x</code> sayısına fonksiyonun <strong>sıfırı</strong> denir.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- T1-S5: Worksheet 2 Table -->
+      <article class="q-card" data-qid="t1q5">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">1.5</span> Çalışma Kâğıdı 2: Nitel Özellikler Tablosu</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.1 · s. 7</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <p class="q-text"><code>f(x) = x − 4</code>, &nbsp;<code>g(x) = (x + 4)/3</code>, &nbsp;<code>h(x) = −2x + 1</code>, &nbsp;<code>k(x) = −(1/2)(x + 3) − 2</code></p>
+        <table class="work-table">
+          <thead><tr><th>Nitel Özellik</th><th>f</th><th>g</th><th>h</th><th>k</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sıfırı</strong></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+            <tr><td><strong>Artanlık-Azalanlık</strong></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+            <tr><td><strong>Bire Birliği</strong></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+          </tbody>
+        </table>
+        <div class="actions-row">
+          <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+          <button class="toggle-btn hint" onclick="togglePanel(this,'hint')">💡 İpucu</button>
+          <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+        </div>
+        <div class="toggle-panel rem-panel"><strong>Sıfırı bulmak:</strong> Kuralı <code>= 0</code> yapıp <code>x</code>'i yalnız bırakmak demektir. Eşitliğin karşısına geçen sayı işaret değiştirir (<code>−</code> ise <code>+</code>, <code>+</code> ise <code>−</code> olur).</div>
+        <div class="toggle-panel hint-panel"><code>g(x) = (x + 4)/3 = 0</code> denkleminde bir kesrin 0 olması için sadece üst tarafın (payın) 0 olması yeterlidir: <code>x + 4 = 0</code>!</div>
+        <div class="toggle-panel sol-panel">
+          <div class="aha-box">
+            <strong>💡 Aydınlanma Anı:</strong> Bu tabloda 4 ayrı makine var. Özellikle <code>k(x)</code> kesirli ve parantezli olduğu için göz korkutur ama soğan soyar gibi <strong>en dıştan içeri doğru</strong> tek tek açtığında ne kadar kolay olduğunu göreceksin!
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 1</span> Dördünün de “Sıfırını” Hiç İşlem Atlamadan Bulalım</div>
+            <div class="math-walk">
+              1) f(x) = 0  ⇒  x − 4 = 0           <span class="comment">← −4'ü karşıya +4 olarak at</span><br>
+                           ⇒  x = 4               <span class="comment">(Kontrol: 4 − 4 = 0 ✓)</span><br><br>
+              2) g(x) = 0  ⇒  (x + 4) / 3 = 0     <span class="comment">← İki tarafı 3 ile çarp (0·3 yine 0'dır!)</span><br>
+                           ⇒  x + 4 = 0           <span class="comment">← +4'ü karşıya −4 olarak at</span><br>
+                           ⇒  x = −4              <span class="comment">(Kontrol: (−4+4)/3 = 0/3 = 0 ✓)</span><br><br>
+              3) h(x) = 0  ⇒  −2x + 1 = 0         <span class="comment">← −2x'i karşıya +2x olarak atalım ki eksiden kurtulalım!</span><br>
+                           ⇒  1 = 2x              <span class="comment">← İki tarafı da x'in yanındaki 2'ye böl</span><br>
+                           ⇒  x = 1/2             <span class="comment">(Kontrol: −2·(1/2) + 1 = −1 + 1 = 0 ✓)</span><br><br>
+              4) k(x) = 0  ⇒  −(1/2)·(x + 3) − 2 = 0   <span class="comment">← Önce en dıştaki −2'yi karşıya +2 at</span><br>
+                           ⇒  −(1/2)·(x + 3) = 2       <span class="comment">← Bölü 2'den kurtulmak için iki tarafı 2 ile çarp</span><br>
+                           ⇒  −(x + 3) = 4             <span class="comment">← İki tarafı −1 ile çarp (veya eksiyi karşıya ver)</span><br>
+                           ⇒  x + 3 = −4               <span class="comment">← +3'ü karşıya −3 olarak at: −4 − 3</span><br>
+                           ⇒  x = −7
+            </div>
+            <span class="check-note"><strong>🧪 k(x) Sağlaması:</strong> <code>x = −7</code> koyalım: <code>−(1/2)·(−7 + 3) − 2 = −(1/2)·(−4) − 2 = +2 − 2 = 0</code>! Tam isabet!</span>
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 2</span> Artan mı, Azalan mı? (Sadece x'in Önündeki İşarete Bak!)</div>
+            <div class="math-walk">
+              • f(x) = 1·x − 4             → x'in önü +1  (pozitif) → ARTAN<br>
+              • g(x) = (1/3)·x + 4/3       → x'in önü +1/3 (pozitif) → ARTAN<br>
+              • h(x) = −2·x + 1            → x'in önü −2  (negatif) → AZALAN<br>
+              • k(x) = −(1/2)·x − 3/2 − 2  → x'in önü −1/2 (negatif) → AZALAN
+            </div>
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 3</span> Bire Birlik</div>
+            <p style="margin:4px 0">Dördü de eğimi 0 olmayan (yokuş yukarı veya yokuş aşağı) birer doğrudur. Hiçbiri düz yatay çizgi olmadığı için <strong>dördü de bire birdir</strong> (`bire bir`, `bire bir`, `bire bir`, `bire bir`).</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TEMA 2: MAT.9.2.2 — MUTLAK DEĞER FONKSİYONLARI             -->
+    <!-- ========================================================== -->
+    <section id="tema-2" class="theme-section">
+      <div class="theme-banner">
+        <div>
+          <div class="theme-code">TEMA 2 · MAT.9.2.2</div>
+          <h2>Mutlak Değer Fonksiyonları: V Şeklinin Sırrı</h2>
+        </div>
+        <p><code>f(x) = ±|ax ± b| ± c</code> — katla, kaydır, iki kapıyı unutma!</p>
+      </div>
+
+      <div class="lesson-box">
+        <div class="lesson-title">📐 Başlamadan Önce: Mutlak Değer Neden İki Cevap Verir ve V Çizer?</div>
+        <div class="lesson-grid">
+          <div class="l-card">
+            <strong>1. Mutlak Değer = “Eksi Yutucu” Çamaşır Makinesi</strong>
+            <p>İçine <code>+4</code> de atsan <code>4</code> çıkar, <code>−4</code> de atsan eksisini siler yine <code>4</code> çıkar! Çünkü mutlak değer <strong>sıfıra olan uzaklıktır</strong> ve uzaklık asla negatif olamaz.</p>
+          </div>
+          <div class="l-card">
+            <strong>2. “İki Kapı” Kuralı</strong>
+            <p>Sana <em>“Mutlak değerden 4 çıktı, içeride ne vardı?”</em> diye sorarlarsa tek cevap verirsen yarısı gider! İçeride ya <strong><code>+4</code></strong> vardı ya da <strong><code>−4</code></strong> vardı.</p>
+          </div>
+          <div class="l-card">
+            <strong>3. Neden V Harfi Olur?</strong>
+            <p>Normal bir doğru aşağı inip eksiye dalmak ister ama mutlak değer eksiye izin vermez; çizgi 0'a çarptığı an ayna gibi <strong>yukarı seker</strong> → <strong>V</strong> oluşur!</p>
+            <div class="l-mini-svg">
+              <svg viewBox="0 0 140 62" width="140">
+                <line x1="10" y1="45" x2="130" y2="45" stroke="#14362c" stroke-width="1"/>
+                <line x1="70" y1="5" x2="70" y2="58" stroke="#14362c" stroke-width="1"/>
+                <line x1="35" y1="57" x2="70" y2="45" stroke="#9ca3af" stroke-dasharray="3 2" stroke-width="1.4"/>
+                <polyline points="25,15 70,45 115,15" fill="none" stroke="#c58f2f" stroke-width="2.4"/>
+                <text x="8" y="13" font-size="8" fill="#6b4b0e" font-weight="bold">0'dan yukarı seker!</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- T2-S1: |2x-1|-4 -->
+      <article class="q-card" data-qid="t2q1">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">2.1</span> f(x) = |2x − 1| − 4 Fonksiyonunun Tüm Özellikleri</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.2 · s. 2</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <div class="q-split">
+          <div>
+            <p class="q-text">Gerçek sayılarda tanımlı <code>f(x) = |2x − 1| − 4</code> fonksiyonu için:<br>a) Görüntü kümesini bul. b) Sıfırlarını bul. c) İşaretini incele. ç) Minimum, maksimum noktaları ile artan/azalan olduğu aralıkları bul.</p>
+            <div class="steps-grid">
+              <div class="step-box"><div class="step-label">a) Görüntü Kümesi</div><input class="fill-input" placeholder="[... , ∞)" /></div>
+              <div class="step-box"><div class="step-label">b) Sıfırlar (İki Kapı!)</div><input class="fill-input" placeholder="x = ... ve x = ..." /></div>
+              <div class="step-box"><div class="step-label">c &amp; ç) İşaret / Min / Yön</div><input class="fill-input" placeholder="Min (... , ...) | Azalan / Artan" /></div>
+            </div>
+            <div class="actions-row">
+              <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+              <button class="toggle-btn hint" onclick="togglePanel(this,'hint')">💡 İpucu</button>
+              <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+            </div>
+            <div class="toggle-panel rem-panel">Bir mutlak değerin alabileceği <strong>en küçük değer 0</strong>'dır (negatif olamaz). Çizginin <code>x</code> ekseninin altında kaldığı yerlerde işareti <strong>negatif</strong>, üstünde kaldığı yerlerde <strong>pozitif</strong>tir.</div>
+            <div class="toggle-panel hint-panel">Mutlak değerin içini sıfırlayan sayı: <code>2x − 1 = 0 ⇒ x = 1/2</code>. İşte V harfinin en sivri alt ucu (tepesi) tam bu <code>x = 1/2</code> hizasındadır!</div>
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 240 175" aria-label="|2x-1|-4 grafiği">
+              <g stroke="#e3e9e6" stroke-width="1">
+                <line x1="20" y1="26" x2="220" y2="26"/><line x1="20" y1="48" x2="220" y2="48"/>
+                <line x1="20" y1="92" x2="220" y2="92"/><line x1="20" y1="114" x2="220" y2="114"/><line x1="20" y1="136" x2="220" y2="136"/><line x1="20" y1="158" x2="220" y2="158"/>
+              </g>
+              <line x1="15" y1="70" x2="225" y2="70" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="102" y1="16" x2="102" y2="168" stroke="#14362c" stroke-width="1.4"/>
+              <polyline points="20,26 120,158 220,26" fill="none" stroke="#c58f2f" stroke-width="2.5"/>
+              <circle cx="120" cy="158" r="3.8" fill="#14362c"/>
+              <circle cx="48" cy="70" r="3.5" fill="#c58f2f"/>
+              <circle cx="192" cy="70" r="3.5" fill="#c58f2f"/>
+              <text x="126" y="162" font-size="8.5" fill="#14362c" font-weight="bold">(1/2, −4)</text>
+              <text x="28" y="84" font-size="8" fill="#4b5c56">−3/2</text>
+              <text x="184" y="84" font-size="8" fill="#4b5c56">5/2</text>
+            </svg>
+            <div class="graph-cap">Deniz seviyesi (x ekseni) altına inen V</div>
+          </div>
+
+          <div class="toggle-panel sol-panel">
+            <div class="aha-box">
+              <strong>💡 Aydınlanma Anı:</strong> Yandaki V grafiğine bir vadi gibi bak! Yatay <code>x</code> ekseni <strong>deniz seviyesi (0 metre)</strong> olsun. Bu V vadisinin en dibi denizin <strong>4 metre altında (<code>−4</code>)</strong>, kolları ise yukarıya gökyüzüne (<code>+∞</code>) uzanıyor. Bunu gözünde canlandırdığın an bütün şıklar kendiliğinden çözülür!
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 1 (a şıkkı)</span> Görüntü Kümesi: Sonuç En Az Kaç Olabilir?</div>
+              <p style="margin:4px 0"><code>|2x − 1|</code> bir mutlak değerdir; ne yazarsan yaz asla eksi çıkmaz, en küçük <strong><code>0</code></strong> olur:</p>
+              <div class="math-walk">
+                |2x − 1| ≥ 0              <span class="comment">← Mutlak değer en az 0'dır</span><br>
+                |2x − 1| − 4 ≥ 0 − 4      <span class="comment">← İki taraftan da 4 çıkardık ki fonksiyonumuz oluşsun</span><br>
+                f(x) ≥ −4                 <span class="comment">← Sonuç −4 ve −4'ten büyük her sayı olabilir!</span><br>
+                Görüntü Kümesi = [−4, ∞)
+              </div>
+              <span class="why-note"><strong>🧠 Parantez Sırrı:</strong> <code>−4</code>'ün yanı köşeli <code>[</code> çünkü <code>x = 1/2</code> koyunca sonuç gerçekten <code>−4</code> olabiliyor. Sonsuzun (<code>∞</code>) yanı ise <strong>her zaman yuvarlak <code>)</code></strong> yazılır çünkü sonsuz yakalanabilen bir sayı değildir!</span>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 2 (b şıkkı)</span> Sıfırları: İki Kapıyı Açalım!</div>
+              <p style="margin:4px 0">Sıfır demek “sonucu 0'a eşitle” demektir:</p>
+              <div class="math-walk">
+                |2x − 1| − 4 = 0<br>
+                |2x − 1| = 4              <span class="comment">← −4'ü karşıya +4 olarak attık. Şimdi İKİ KAPI açılır!</span><br><br>
+                1. Kapı (İçerisi +4 ise):       2. Kapı (İçerisi −4 ise):<br>
+                2x − 1 = 4                      2x − 1 = −4<br>
+                2x = 4 + 1  (−1 karşıya +1)     2x = −4 + 1  (−4 liraya +1 lira ekle: −3!)<br>
+                2x = 5                          2x = −3<br>
+                x = 5/2  (yani 2,5)             x = −3/2  (yani −1,5)
+              </div>
+              <span class="check-note"><strong>🧪 Sağlama:</strong> <code>x = −3/2</code> koyalım: <code>|2·(−3/2) − 1| − 4 = |−3 − 1| − 4 = |−4| − 4 = 4 − 4 = 0</code>!</span>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 3 (c şıkkı)</span> İşaret İncelemesi (Denizin Altı mı, Üstü mü?)</div>
+              <p style="margin:4px 0">V grafiğimiz <code>−3/2</code> ile <code>5/2</code> arasında denizin altına (eksiye) dalıyor, bu uçların dışında ise denizin üstünde (artıda) kalıyor. MEB bunu şöyle küçük bir işaret tablosuyla gösterir:</p>
+              <table class="sign-table">
+                <tr><th>x</th><td>−∞ ...</td><th>−3/2</th><td>... (arası) ...</td><th>5/2</th><td>... +∞</td></tr>
+                <tr><th>f(x)</th><td><strong>+</strong> (pozitif)</td><td>0</td><td><strong>−</strong> (negatif)</td><td>0</td><td><strong>+</strong> (pozitif)</td></tr>
+              </table>
+              <p style="margin:4px 0">• <code>x &lt; −3/2</code> ve <code>x &gt; 5/2</code> için işareti <strong>pozitiftir</strong>.<br>• <code>−3/2 &lt; x &lt; 5/2</code> için işareti <strong>negatiftir</strong>. (Tam <code>−3/2</code> ve <code>5/2</code>'de sonuç 0'dır; 0 işaretsizdir!)</p>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 4 (ç şıkkı)</span> Minimum/Maksimum ve Artan/Azalanlık</div>
+              <div class="math-walk">
+                Mutlak değerin içini 0 yapan x: 2x − 1 = 0 ⇒ 2x = 1 ⇒ x = 1/2<br>
+                Bu noktadaki çıktı: f(1/2) = |2·(1/2) − 1| − 4 = |0| − 4 = −4
+              </div>
+              <p style="margin:4px 0">• Vadinin en dip noktası: <strong>Minimum noktası <code>(1/2, −4)</code></strong>. Kollar sonsuza kadar çıktığı için <strong>maksimum noktası yoktur</strong>.<br>• Soldan ortaya kadar yokuş aşağı iner: <strong><code>x &lt; 1/2</code> için azalan</strong>; ortadan sağa yokuş yukarı çıkar: <strong><code>x &gt; 1/2</code> için artandır</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T2-S2: f(x)=x-4 -> g, h -->
+      <article class="q-card" data-qid="t2q2">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">2.2</span> f(x) = x − 4'ten Katlayıp Kaydırma</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.2 · s. 3</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <div class="q-split">
+          <div>
+            <p class="q-text">Gerçek sayılarda <code>f(x) = x − 4</code>, <code>g(x) = |f(x)| − 5</code> ve <code>h(x) = |f(x)| + 3</code> fonksiyonları veriliyor. <code>f</code> grafiğinden yararlanarak <code>g</code> ve <code>h</code> grafiklerini çiz.</p>
+            <div class="steps-grid">
+              <div class="step-box"><div class="step-label">1. Katla: |f(x)|</div><input class="fill-input" placeholder="Tepe noktası (... , ...)" /></div>
+              <div class="step-box"><div class="step-label">2. Kaydır: g ve h tepeleri</div><input class="fill-input" placeholder="g: (... , ...) | h: (... , ...)" /></div>
+            </div>
+            <div class="actions-row">
+              <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+              <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+            </div>
+            <div class="toggle-panel rem-panel"><strong>3 Aşamalı Film Şeridi:</strong> 1) Doğruyu çiz → 2) x ekseni altında kalan kuyruğu yukarı katla (<code>|f(x)|</code>) → 3) Asansör gibi tüm V'yi <code>+3</code> yukarı veya <code>−5</code> aşağı taşı!</div>
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 245 190" aria-label="f, g, h mutlak değer grafikleri">
+              <line x1="15" y1="105" x2="235" y2="105" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="44" y1="12" x2="44" y2="180" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="24" y1="175" x2="224" y2="35" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="3 2"/>
+              <polyline points="24,35 124,105 224,35" fill="none" stroke="#b91c1c" stroke-width="1.7" stroke-dasharray="2 2"/>
+              <g id="t2q2-sol" style="display:none">
+                <polyline points="24,105 124,175 224,105" fill="none" stroke="#0369a1" stroke-width="2.3"/>
+                <polyline points="44,7 124,63 204,7" fill="none" stroke="#1b6f4f" stroke-width="2.3"/>
+                <text x="128" y="177" font-size="8.2" fill="#0369a1" font-weight="bold">g (4,−5)</text>
+                <text x="128" y="60" font-size="8.2" fill="#1b6f4f" font-weight="bold">h (4,3)</text>
+                <text x="18" y="116" font-size="7.8" fill="#0369a1">−1</text>
+                <text x="218" y="116" font-size="7.8" fill="#0369a1">9</text>
+                <text x="31" y="52" font-size="7.8" fill="#b91c1c">4</text>
+                <text x="31" y="14" font-size="7.8" fill="#1b6f4f">7</text>
+              </g>
+              <text x="122" y="116" font-size="8" fill="#14362c">4</text>
+            </svg>
+            <div class="graph-cap">Kırmızı kesik: |f| · Mavi: g · Yeşil: h</div>
+            <button class="mini-btn" onclick="toggleSvg('t2q2-sol', this)">g ve h Grafiğini Göster</button>
+          </div>
+
+          <div class="toggle-panel sol-panel">
+            <div class="aha-box">
+              <strong>💡 Aydınlanma Anı:</strong> Bunu kâğıt katlama ve asansör oyunu gibi düşün! Tek seferde <code>g</code> ve <code>h</code>'yi çizmeye çalışırsan kafan karışır. Gel 4 küçük film karesiyle gidelim:
+            </div>
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Kare 1</span> Önce Düz Doğruyu Çiz: <code>f(x) = x − 4</code></div>
+              <div class="math-walk">
+                x = 0 koy → y = −4   → y eksenini (0, −4)'te keser.<br>
+                y = 0 koy → x = 4    → x eksenini (4, 0)'da keser. İkisini birleştir!
+              </div>
+            </div>
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Kare 2</span> Mutlak Değer Al (Yukarı Katla): <code>|f(x)| = |x − 4|</code></div>
+              <p style="margin:4px 0"><code>x = 4</code>'ün solunda kalan çizgi denizin altındaydı; onu <code>x</code> ekseninden yukarı katlıyoruz! Eskiden <code>(0, −4)</code> olan nokta katlanınca <strong><code>(0, +4)</code></strong>'e çıkar. Sivri uç (tepe) <strong><code>(4, 0)</code></strong> olur.</p>
+            </div>
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Kare 3</span> Asansörle 5 Kat Aşağı İndir: <code>g(x) = |x − 4| − 5</code></div>
+              <div class="math-walk">
+                • Tepe (4, 0) idi   → 5 aşağı inince: (4, −5)<br>
+                • y kesişimi (0, 4) → 5 aşağı inince: (0, −1)<br>
+                • Sıfırları (y = 0) → |x − 4| = 5 ⇒ x − 4 = 5 (x = 9) ve x − 4 = −5 (x = −1)
+              </div>
+            </div>
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Kare 4</span> Asansörle 3 Kat Yukarı Çıkar: <code>h(x) = |x − 4| + 3</code></div>
+              <div class="math-walk">
+                • Tepe (4, 0) idi   → 3 yukarı çıkınca: (4, 3)<br>
+                • y kesişimi (0, 4) → 3 yukarı çıkınca: (0, 7)  <span class="comment">(x eksenine hiç değmez!)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T2-S3: 9 Absolute Value Graphs -->
+      <article class="q-card" data-qid="t2q3">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">2.3</span> 9 Mutlak Değer Grafiği Avı (1–9)</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.2 · s. 4</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <p class="q-text">Aşağıdaki 9 grafiği inceleyip uygun numaraları yaz:</p>
+        <div id="abs-nine" class="nine-grid"></div>
+        <div class="steps-grid">
+          <div class="step-box"><div class="step-label">a) Sıfırları 3 olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+          <div class="step-box"><div class="step-label">b) Sıfırları 0 ve 6 olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+          <div class="step-box"><div class="step-label">c) Maksimum noktası olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+          <div class="step-box"><div class="step-label">ç) Minimum noktası olanlar</div><input class="fill-input" placeholder="Numaraları yaz..." /></div>
+          <div class="step-box"><div class="step-label">d) |x−3|'ün 3 yukarı ötelenmişi</div><input class="fill-input" placeholder="Numarayı yaz..." /></div>
+          <div class="step-box"><div class="step-label">e) −|x−3|'ün 3 aşağı ötelenmişi</div><input class="fill-input" placeholder="Numarayı yaz..." /></div>
+        </div>
+        <div class="actions-row">
+          <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+          <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+        </div>
+        <div class="toggle-panel rem-panel"><strong>Çatı (Λ)</strong> en tepeye sahiptir = <strong>maksimum</strong>. <strong>Çukur (V)</strong> en dibe sahiptir = <strong>minimum</strong>. “Sıfırı” demek <strong>yatay x eksenine değdiği veya kestiği</strong> yer demektir!</div>
+        <div class="toggle-panel sol-panel">
+          <div class="aha-box">
+            <strong>💡 Aydınlanma Anı:</strong> Bu soruda öğrencilerin %80'inin düştüğü tek tuzak şudur: <em>“Tepe noktası x = 3 hizasında”</em> olmakla <em>“Sıfırı 3”</em> olmak aynı şey değildir! <strong>Sıfır</strong> demek çizginin <strong>yatay <code>x</code> eksenine temas ettiği yer</strong> demektir.
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 1</span> 9 Kutunun Hızlı Kimlik Kartı</div>
+            <div class="mini-decode-grid">
+              <div class="mini-decode-item"><strong>1 (g):</strong> Çatı (Λ), tepe (3,3), x'i <strong>0 ve 6</strong>'da keser</div>
+              <div class="mini-decode-item"><strong>2 (h):</strong> Çukur (V), tepe (3,3), x'e hiç değmez</div>
+              <div class="mini-decode-item"><strong>3 (k):</strong> Çukur (V), tepe (3,0), x'e tam <strong>3</strong>'te değer · <code>|x−3|</code></div>
+              <div class="mini-decode-item"><strong>4 (l):</strong> Çatı (Λ), tepe (3,−3), x'e hiç değmez</div>
+              <div class="mini-decode-item"><strong>5 (m):</strong> Çatı (Λ), tepe (3,0), x'e tam <strong>3</strong>'te değer · <code>−|x−3|</code></div>
+              <div class="mini-decode-item"><strong>6 (n):</strong> Çukur (V), tepe (3,−3), x'i <strong>0 ve 6</strong>'da keser</div>
+              <div class="mini-decode-item"><strong>7 (s):</strong> Çukur (V), tepe (−3,0), x'e −3'te değer</div>
+              <div class="mini-decode-item"><strong>8 (t):</strong> Çukur (V), tepe (−3,−3), x'i −6 ve 0'da keser</div>
+              <div class="mini-decode-item"><strong>9 (v):</strong> Çukur (V), tepe (−3,3), x'e hiç değmez</div>
+            </div>
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 2</span> Şıkların Mantıklı Cevapları</div>
+            <div class="math-walk">
+              a) Sıfırı sadece 3 olanlar        : 3 ve 5  <span class="comment">(x eksenine sadece 3'te dokunup dönüyorlar!)</span><br>
+              b) Sıfırları 0 ve 6 olanlar       : 1 ve 6  <span class="comment">(x eksenini hem orijinde (0) hem 6'da delip geçiyorlar)</span><br>
+              c) Maksimum noktası olanlar (Λ)   : 1, 4 ve 5 <span class="comment">(Dağ zirvesi gibi kolları aşağı bakanlar)</span><br>
+              ç) Minimum noktası olanlar (V)    : 2, 3, 6, 7, 8 ve 9 <span class="comment">(Vadi çukuru gibi kolları yukarı bakanlar)</span><br>
+              d) k(x)=|x−3|'ün 3 birim yukarısı : 2  <span class="comment">(3 numaranın tepesi (3,0)'dı; 3 kat yukarı çıkınca (3,3) olan V → 2 numara!)</span><br>
+              e) m(x)=−|x−3|'ün 3 birim aşağısı : 4  <span class="comment">(5 numaranın tepesi (3,0)'dı; 3 kat aşağı inince (3,−3) olan Λ → 4 numara!)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T2-S4: Kitchen Scale -->
+      <article class="q-card" data-qid="t2q4">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">2.4</span> Mutfak Terazisi ve Hata Payı (400 g Un)</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.2 · s. 5–6</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <div class="q-split">
+          <div>
+            <p class="q-text"><strong>400 gram</strong> un ile yapılacak kek için <strong>%0,75</strong> hata payı olan mutfak terazisi kullanılıyor. a) Kullanılması gereken una bağlı hata miktarını veren <code>f(x)</code> kuralını bul. b) Grafiğini çiz. c) Nitel özellikler tablosunu doldur. ç) Parçalı gösterimiyle yaz.</p>
+            <table class="work-table">
+              <tbody>
+                <tr><td><strong>Tanım / Görüntü</strong></td><td><input class="fill-input" placeholder="[... , ...] ve [... , ...]"/></td></tr>
+                <tr><td><strong>Sıfırı / İşareti</strong></td><td><input class="fill-input" placeholder="Sıfır ve işaret..."/></td></tr>
+                <tr><td><strong>Maks / Min Nokta</strong></td><td><input class="fill-input" placeholder="Maks ve Min noktalar..."/></td></tr>
+                <tr><td><strong>Bire Bir / Artan-Azalan</strong></td><td><input class="fill-input" placeholder="Bire birlik ve aralıklar..."/></td></tr>
+              </tbody>
+            </table>
+            <div class="actions-row">
+              <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+              <button class="toggle-btn hint" onclick="togglePanel(this,'hint')">💡 İpucu</button>
+              <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+            </div>
+            <div class="toggle-panel rem-panel"><strong>Hata miktarı = Hedefe olan uzaklık!</strong> Terazi 398 g da tartsa 2 g hata yapmıştır, 402 g da tartsa 2 g hata yapmıştır (eksi 2 gram hata denmez!). Uzaklık olduğu için mutlak değer kullanılır: <code>|x − 400|</code>.</div>
+            <div class="toggle-panel hint-panel">Yüzde hesabı: 400 gramın %1'i <code>400 ÷ 100 = 4 gram</code>dır. %0,75 ise 4'ün dörtte üçüdür, yani <strong>3 gram</strong>!</div>
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 240 165" aria-label="Mutfak terazisi hata grafiği">
+              <line x1="20" y1="130" x2="225" y2="130" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="30" y1="20" x2="30" y2="138" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="30" y1="40" x2="200" y2="40" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1"/>
+              <line x1="50" y1="40" x2="50" y2="130" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1"/>
+              <line x1="200" y1="40" x2="200" y2="130" stroke="#94a3b8" stroke-dasharray="3 2" stroke-width="1"/>
+              <polyline points="50,40 125,130 200,40" fill="none" stroke="#c58f2f" stroke-width="2.6"/>
+              <circle cx="50" cy="40" r="3.8" fill="#14362c"/>
+              <circle cx="125" cy="130" r="3.8" fill="#14362c"/>
+              <circle cx="200" cy="40" r="3.8" fill="#14362c"/>
+              <text x="38" y="146" font-size="8.5" fill="#4b5c56">397</text>
+              <text x="113" y="146" font-size="8.5" fill="#14362c" font-weight="bold">400</text>
+              <text x="188" y="146" font-size="8.5" fill="#4b5c56">403</text>
+              <text x="14" y="44" font-size="8.5" fill="#14362c" font-weight="bold">3</text>
+              <text x="14" y="133" font-size="8.5" fill="#4b5c56">0</text>
+              <text x="36" y="16" font-size="8" fill="#14362c" font-weight="bold">Hata (g)</text>
+            </svg>
+            <div class="graph-cap">Un miktarı (g) — Hata miktarı (g)</div>
+          </div>
+
+          <div class="toggle-panel sol-panel">
+            <div class="aha-box">
+              <strong>💡 Aydınlanma Anı:</strong> Annen senden 400 g un tartmanı istedi. Sen <strong>397 g</strong> koyarsan “3 gram eksik” (hata büyüklüğü = 3 g), tam <strong>400 g</strong> koyarsan “sıfır hata” (0 g), <strong>403 g</strong> koyarsan “3 gram fazla” (hata büyüklüğü = 3 g) yapmış olursun. Bak: 397'den 400'e yaklaşırken hatan azalıyor, 400'ü geçip 403'e giderken hatan tekrar artıyor!
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 1 (a &amp; b)</span> %0,75 Hata Payını ve Kuralı Adım Adım Hesaplayalım</div>
+              <div class="math-walk">
+                Hata sınırı = 400 · (0,75 / 100)  <span class="comment">← 400'ü 100'e bölünce 4 kalır</span><br>
+                            = 4 · 0,75 = 3 gram   <span class="comment">← 4 tane 75 kuruş = 3 TL gibi düşün!</span><br><br>
+                En az un  : 400 − 3 = 397 g<br>
+                En çok un : 400 + 3 = 403 g   → Tanım Kümesi = [397, 403]<br>
+                Hata en az 0 g, en çok 3 g    → Görüntü Kümesi = [0, 3]<br>
+                Kural: f : [397, 403] → [0, 3],  f(x) = |x − 400|
+              </div>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 2 (c şıkkı)</span> 8 Satırlık Nitel Özellikler Tablosu (Mantığıyla)</div>
+              <p style="margin:4px 0">• <strong>Tanım kümesi:</strong> <code>[397, 403]</code> · <strong>Görüntü kümesi:</strong> <code>[0, 3]</code><br>
+              • <strong>Fonksiyonun sıfırı:</strong> <code>400</code> (Tam 400 g tartınca hata 0'dır).<br>
+              • <strong>Fonksiyonun işareti:</strong> <code>x &lt; 400</code> ve <code>x &gt; 400</code> için <strong>pozitiftir</strong>. <em>(Neden 400 hariç? Çünkü 400'de hata 0'dır ve 0 pozitif değildir!)</em><br>
+              • <strong>Maksimum nokta:</strong> En yüksek hata iki uçta da var: <strong><code>(397, 3)</code> ve <code>(403, 3)</code></strong>.<br>
+              • <strong>Minimum nokta:</strong> En düşük hata tam ortada: <strong><code>(400, 0)</code></strong>.<br>
+              • <strong>Bire birliği:</strong> <strong>Bire bir değildir</strong> (çünkü 397 g da 403 g da aynı 3 g hatayı veriyor!).<br>
+              • <strong>Artan / Azalan:</strong> <code>(397, 400)</code> aralığında <strong>azalan</strong>, <code>(400, 403)</code> aralığında <strong>artandır</strong>.</p>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 3 (ç şıkkı)</span> Parçalı Gösterim Nasıl Yazılır? (Mutlak Değeri Kaldırma Hilesi!)</div>
+              <p style="margin:4px 0">Mutlak değer çizgilerini kaldırmak için kendimize tek soru sorarız: <strong>“İçerisi artı mı, eksi mi?”</strong></p>
+              <div class="math-walk">
+                • 397 ≤ x &lt; 400 iken (ör. x = 398): x − 400 negatiftir! Pozitif yapmak için önüne eksi koyarız:<br>
+                  −(x − 400) = −x + 400   <span class="comment">(Test et: −398 + 400 = +2 g hata ✓)</span><br><br>
+                • 400 ≤ x ≤ 403 iken (ör. x = 402): x − 400 zaten pozitiftir! Aynen çıkar:<br>
+                  x − 400                 <span class="comment">(Test et: 402 − 400 = +2 g hata ✓)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TEMA 3: MAT.9.2.3 — DENKLEM VE EŞİTSİZLİK PROBLEMLERİ      -->
+    <!-- ========================================================== -->
+    <section id="tema-3" class="theme-section">
+      <div class="theme-banner">
+        <div>
+          <div class="theme-code">TEMA 3 · MAT.9.2.3</div>
+          <h2>Denklem ve Eşitsizlik Problemleri</h2>
+        </div>
+        <p>Terazi dengesi, iki oda yöntemi ve gerçek hayat kararları</p>
+      </div>
+
+      <div class="lesson-box">
+        <div class="lesson-title">⚖️ Başlamadan Önce: Eşitsizlik Çözerken Neden Korkmamalısın?</div>
+        <div class="lesson-grid">
+          <div class="l-card">
+            <strong>1. Eşitsizlik = Kefe Terazisi</strong>
+            <p><code>&lt;</code> veya <code>&gt;</code> işaretini normal <code>=</code> gibi çözersin! Tek altın tüyo: <code>x</code>'leri hep <strong>büyük olan <code>x</code>'in yanına</strong> topla ki <code>x</code> pozitif kalsın, yön değiştirme derdin hiç olmasın!</p>
+          </div>
+          <div class="l-card">
+            <strong>2. Sivri Uç Kime Bakıyor?</strong>
+            <p><code>−3 &lt; x</code> bulduğunda tersten okumaktan korkma: sivri küçük uç <code>−3</code>'e, açık büyük ağız <code>x</code>'e bakıyor. Yani <strong><code>x</code> büyüktür <code>−3</code>'ten</strong> (<code>x &gt; −3</code>)!</p>
+          </div>
+          <div class="l-card">
+            <strong>3. Dahil mi, Değil mi?</strong>
+            <p>Altında çizgi yoksa (<code>&lt;</code> veya <code>&gt;</code>) sınır dahil değil → <strong><code>( )</code></strong>. Altında eşittir çizgisi varsa (<code>≤</code> veya <code>≥</code>) sınır dahil → <strong><code>[ ]</code></strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- T3-S1: Linear Inequality Table -->
+      <article class="q-card" data-qid="t3q1">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">3.1</span> Doğrusal Eşitsizlik Tablosu</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.3 · s. 2</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <p class="q-text"><code>f(x) = 2x − 1</code> ve <code>g(x) = 4x + 5</code> için aşağıdaki eşitsizlik tablosunu doldur:</p>
+        <table class="work-table">
+          <thead><tr><th>Eşitsizlik</th><th>Eşitsizliğin Çözümü</th><th>Çözüm Aralığı</th></tr></thead>
+          <tbody>
+            <tr><td><code>f(x) &lt; g(x)</code></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+            <tr><td><code>f(x) ≤ g(x)</code></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+            <tr><td><code>f(x) &gt; g(x)</code></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+            <tr><td><code>f(x) ≥ g(x)</code></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+          </tbody>
+        </table>
+        <div class="actions-row">
+          <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+          <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+        </div>
+        <div class="toggle-panel rem-panel">İlk satırı yavaşça çözdüğün an diğer 3 satırda <strong>sayı hiç değişmez</strong>, sadece aradaki sembol ve parantez tipi değişir!</div>
+        <div class="toggle-panel sol-panel">
+          <div class="aha-box">
+            <strong>💡 Aydınlanma Anı:</strong> Sadece 1. satırı tereyağından kıl çeker gibi çözelim. Küçük olan <code>2x</code>'i büyük olan <code>4x</code>'in yanına gönderelim ki negatif sayıyla bölmek zorunda kalmayalım!
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 1</span> 1. Satırı (<code>f(x) &lt; g(x)</code>) Tek Tek Çözelim</div>
+            <div class="math-walk">
+              2x − 1 &lt; 4x + 5<br>
+              −1 − 5 &lt; 4x − 2x   <span class="comment">← +5 sola −5 diye geçti; +2x sağa −2x diye geçti</span><br>
+              −6 &lt; 2x            <span class="comment">← İki tarafı da +2'ye bölelim</span><br>
+              −3 &lt; x             <span class="comment">← Açık ağız x'e bakıyor, yani: x &gt; −3!</span><br>
+              Aralık: (−3, ∞)    <span class="comment">← −3'ten büyük tüm sayılar (−3 dahil değil)</span>
+            </div>
+            <span class="check-note"><strong>🧪 Hemen Bir Sayı Dene!</strong> <code>−3</code>'ten büyük kolay bir sayı seçelim: <code>x = 0</code>. <code>f(0) = −1</code>, <code>g(0) = 5</code>. Gerçekten <code>−1 &lt; 5</code> mi? <strong>Evet!</strong> Demek ki yönümüz %100 doğru!</span>
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 2</span> Diğer 3 Satır Otomatik Gelir (MEB Tablo Yazımı)</div>
+            <div class="math-walk">
+              1) f(x) &lt; g(x) : 2x − 1 &lt; 4x + 5 ⇒ −6 &lt; 2x ⇒ x &gt; −3   | Aralık: (−3, ∞)<br>
+              2) f(x) ≤ g(x) : 2x − 1 ≤ 4x + 5 ⇒ −6 ≤ 2x ⇒ x ≥ −3   | Aralık: [−3, ∞)   <span class="comment">← çizgi var, köşeli [</span><br>
+              3) f(x) &gt; g(x) : 2x − 1 &gt; 4x + 5 ⇒ −6 &gt; 2x ⇒ x &lt; −3   | Aralık: (−∞, −3)<br>
+              4) f(x) ≥ g(x) : 2x − 1 ≥ 4x + 5 ⇒ −6 ≥ 2x ⇒ x ≤ −3   | Aralık: (−∞, −3]  <span class="comment">← çizgi var, köşeli ]</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T3-S2: Absolute Value Inequality Table -->
+      <article class="q-card" data-qid="t3q2">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">3.2</span> Mutlak Değerli Eşitsizlik Tablosu (MEB “İki Oda” Yöntemi)</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.3 · s. 3</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <p class="q-text"><code>f(x) = 2x − 4</code> ve <code>g(x) = 4x + 8</code> için <code>|f(x)|</code> ile <code>g(x)</code> eşitsizlik tablosunu doldur:</p>
+        <table class="work-table">
+          <thead><tr><th>Mutlak Değerli Eşitsizlik</th><th>Çözümü</th><th>Çözüm Aralığı</th></tr></thead>
+          <tbody>
+            <tr><td><code>|f(x)| &lt; g(x)</code></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+            <tr><td><code>|f(x)| ≤ g(x)</code></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+            <tr><td><code>|f(x)| &gt; g(x)</code></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+            <tr><td><code>|f(x)| ≥ g(x)</code></td><td><input class="fill-input"/></td><td><input class="fill-input"/></td></tr>
+          </tbody>
+        </table>
+        <div class="actions-row">
+          <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+          <button class="toggle-btn hint" onclick="togglePanel(this,'hint')">💡 İpucu</button>
+          <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+        </div>
+        <div class="toggle-panel rem-panel">Karşı tarafta sabit sayı değil de <code>4x + 8</code> gibi harfli ifade varken en güvenli yol (MEB'in de cevap anahtarında kullandığı yol) mutlak değeri <strong>sıfır noktasından iki odaya ayırmaktır</strong>!</div>
+        <div class="toggle-panel hint-panel"><code>2x − 4 = 0 ⇒ x = 2</code> bizim kapı eşiğimizdir! <strong>1. Oda (<code>x ≥ 2</code>):</strong> mutlak değer aynen kalkar (<code>2x − 4</code>). <strong>2. Oda (<code>x &lt; 2</code>):</strong> önüne eksi alarak kalkar (<code>−2x + 4</code>).</div>
+        <div class="toggle-panel sol-panel">
+          <div class="aha-box">
+            <strong>💡 Aydınlanma Anı (“İki Oda” Sırrı):</strong> <code>|2x − 4| &lt; 4x + 8</code> eşitsizliğinde bizi rahatsız eden tek şey mutlak değer çubuklarıdır! Peki mutlak değerden nasıl kurtuluruz? İçini 0 yapan sayı <strong><code>x = 2</code></strong>'dir. Sayı doğrusunu 2'den iki odaya böleriz: <strong>Sağ Oda (<code>x ≥ 2</code>)</strong> ve <strong>Sol Oda (<code>x &lt; 2</code>)</strong>. Her odada çubukları kaldırıp normal denklem çözeriz, ama sonunda <em>“Bulduğum cevap bu odanın içinde mi?”</em> diye kontrol ederiz!
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 1</span> 1. Satırı (<code>|2x − 4| &lt; 4x + 8</code>) İki Odada Çözelim</div>
+            <p style="margin:4px 0"><strong>🚪 Sağ Oda (<code>x ≥ 2</code> için):</strong> 2'den büyük sayılarda <code>2x − 4</code> pozitiftir, çubuklar aynen kalkar:</p>
+            <div class="math-walk">
+              2x − 4 &lt; 4x + 8<br>
+              −4 − 8 &lt; 4x − 2x  ⇒  −12 &lt; 2x  ⇒  x &gt; −6<br>
+              Oda kontrolü: Biz “x ≥ 2 olsun” demiştik; x ≥ 2 olan her sayı zaten −6'dan da büyüktür!<br>
+              Sağ odadan gelen: [2, ∞)
+            </div>
+            <p style="margin:6px 0 4px"><strong>🚪 Sol Oda (<code>x &lt; 2</code> için):</strong> 2'den küçük sayılarda <code>2x − 4</code> negatiftir, işaret değiştirerek çıkar (<code>−2x + 4</code>):</p>
+            <div class="math-walk">
+              −2x + 4 &lt; 4x + 8<br>
+              4 − 8 &lt; 4x + 2x   ⇒  −4 &lt; 6x   ⇒  −4/6 &lt; x  ⇒  x &gt; −2/3<br>
+              Oda kontrolü: Biz “x &lt; 2” odasındaydık ve “x &gt; −2/3” bulduk. İkisinin arası:<br>
+              Sol odadan gelen: (−2/3, 2)
+            </div>
+            <p style="margin:6px 0 2px"><strong>🔗 İki Odayı Birleştir:</strong> <code>(−2/3, 2)</code> biter bitmez <code>[2, ∞)</code> başlıyor! Arada hiç boşluk kalmadı: <strong><code>(−2/3, ∞)</code></strong>!</p>
+          </div>
+
+          <div class="deep-step">
+            <div class="deep-step-head"><span class="step-badge">Adım 2</span> Peki 3. Satırda (<code>|2x − 4| &gt; 4x + 8</code>) Neden Sağ Odadan Çözüm Çıkmaz?</div>
+            <div class="math-walk">
+              • Sağ Oda (x ≥ 2 için): 2x − 4 &gt; 4x + 8  ⇒  −12 &gt; 2x  ⇒  x &lt; −6<br>
+                Düşün: Bir sayı hem 2'den büyük (x ≥ 2) hem de −6'dan küçük (x &lt; −6) olabilir mi? İMKÂNSIZ! → Çözüm yok!<br>
+              • Sol Oda (x &lt; 2 için): −2x + 4 &gt; 4x + 8 ⇒  −4 &gt; 6x   ⇒  x &lt; −2/3<br>
+                Hem 2'den küçük hem −2/3'ten küçük olan bölge: x &lt; −2/3  →  Aralık: (−∞, −2/3)
+            </div>
+            <span class="check-note"><strong>🧪 Sağlama (Gözünle Gör!):</strong> <code>x = −1</code> (yani <code>−2/3</code>'ten küçük bir sayı) koyalım: Sol taraf <code>|2(−1)−4| = |−6| = 6</code>. Sağ taraf <code>4(−1)+8 = 4</code>. Gerçekten <code>6 &gt; 4</code>!</span>
+          </div>
+
+          <div class="meb-box">
+            <strong>📝 MEB Cevap Anahtarı Özet Tablosu:</strong><br>
+            • <code>|f(x)| &lt; g(x)</code> → <code>(−2/3, 2) ∪ [2, ∞) = <strong>(−2/3, ∞)</strong></code><br>
+            • <code>|f(x)| ≤ g(x)</code> → <code>[−2/3, 2) ∪ [2, ∞) = <strong>[−2/3, ∞)</strong></code><br>
+            • <code>|f(x)| &gt; g(x)</code> → Sağ odada çözüm yok, sol odadan: <strong><code>(−∞, −2/3)</code></strong><br>
+            • <code>|f(x)| ≥ g(x)</code> → Sağ odada çözüm yok, sol odadan: <strong><code>(−∞, −2/3]</code></strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- T3-S3: Tractor Problem -->
+      <article class="q-card" data-qid="t3q3">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">3.3</span> Traktör Karşılaştırması (A vs B)</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.3 · s. 5</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <div class="q-split">
+          <div>
+            <p class="q-text"><strong>A traktörü:</strong> Fiyatı 2.000.000 TL, yıllık değer kaybı 20.000 TL.<br><strong>B traktörü:</strong> Fiyatı 1.800.000 TL, yıllık değer kaybı 15.000 TL.<br>a) Kullanım süresine (<code>x</code> yıl) bağlı değer fonksiyonlarını yaz. b) Kaç yıl sonra değerleri eşit olur? c) Grafiğini çiz. ç) En az 50 yıl kullanacak işletme o günkü traktör fiyatı bakımından hangisini almalı?</p>
+            <div class="steps-grid">
+              <div class="step-box"><div class="step-label">a) f(x) ve g(x)</div><input class="fill-input" placeholder="f(x) = ... | g(x) = ..." /></div>
+              <div class="step-box"><div class="step-label">b) Eşitlik Yılı</div><input class="fill-input" placeholder="x = ... yıl" /></div>
+              <div class="step-box"><div class="step-label">ç) 50. Yıl Kararı</div><input class="fill-input" placeholder="Hangisi daha değerli kalır?" /></div>
+            </div>
+            <div class="actions-row">
+              <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+              <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+            </div>
+            <div class="toggle-panel rem-panel"><strong>Değer kaybı = Eksilme!</strong> Başlangıç fiyatından her yıl eksilen miktarı çıkarırız: <code>İlk Fiyat − (Yıllık Kayıp × Yıl)</code>.</div>
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 250 178" aria-label="Traktör değer grafiği">
+              <line x1="42" y1="150" x2="238" y2="150" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="42" y1="18" x2="42" y2="150" stroke="#14362c" stroke-width="1.4"/>
+              <!-- A: (0,2M)->(100,0) ; B: (0,1.8M)->(120,0) ; x scale 1.5px/yr -->
+              <line x1="42" y1="35" x2="192" y2="150" stroke="#b91c1c" stroke-width="2.2"/>
+              <line x1="42" y1="46.5" x2="222" y2="150" stroke="#0369a1" stroke-width="2.2"/>
+              <circle cx="102" cy="81" r="3.8" fill="#14362c"/>
+              <line x1="102" y1="81" x2="102" y2="150" stroke="#14362c" stroke-dasharray="3 2" stroke-width="1"/>
+              <text x="106" y="77" font-size="8" fill="#14362c" font-weight="bold">40. yıl</text>
+              <text x="97" y="162" font-size="8" fill="#14362c">40</text>
+              <text x="184" y="162" font-size="8" fill="#b91c1c">100</text>
+              <text x="214" y="162" font-size="8" fill="#0369a1">120</text>
+              <text x="8" y="38" font-size="8" fill="#b91c1c" font-weight="bold">2M</text>
+              <text x="4" y="50" font-size="8" fill="#0369a1" font-weight="bold">1,8M</text>
+            </svg>
+            <div class="graph-cap">Kırmızı: A (100 yılda 0) · Mavi: B (120 yılda 0)</div>
+          </div>
+
+          <div class="toggle-panel sol-panel">
+            <div class="aha-box">
+              <strong>💡 Aydınlanma Anı:</strong> A traktörü başta daha pahalı (2 milyon TL) ama her yıl <strong>daha hızlı eskiyor</strong> (yılda 20 bin TL eriyor). B traktörü başta 200 bin TL daha ucuz ama her yıl <strong>daha yavaş değer kaybediyor</strong> (yılda 15 bin TL). Yani her geçen yıl aradaki 200 bin TL'lik fark <code>20.000 − 15.000 = 5.000 TL</code> kapanıyor! 200 bini beşer bin kapatmak kaç yıl sürer? <strong>40 yıl!</strong>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 1 (a &amp; b)</span> Kuralı Yazalım ve Eşitlik Yılını Adım Adım Çözelim</div>
+              <div class="math-walk">
+                A traktörü: f(x) = 2.000.000 − 20.000x<br>
+                B traktörü: g(x) = 1.800.000 − 15.000x<br><br>
+                Eşitleyelim: 2.000.000 − 20.000x = 1.800.000 − 15.000x<br>
+                • 1.800.000'i sola eksi at, −20.000x'i sağa +20.000x at:<br>
+                  2.000.000 − 1.800.000 = 20.000x − 15.000x<br>
+                  200.000 = 5.000x        <span class="comment">← İki taraftan üçer sıfır silelim: 200 = 5x</span><br>
+                  x = 200 ÷ 5 = 40 yıl!
+              </div>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 2 (c &amp; ç)</span> Grafik Uçları ve 50. Yılda Hangisi Daha Avantajlı?</div>
+              <p style="margin:4px 0">Grafik çizerken MEB eksenleri kestiği yılları da gösterir: A traktörü <code>2.000.000 ÷ 20.000 = 100. yılda</code> sıfırlanır; B traktörü <code>1.800.000 ÷ 15.000 = 120. yılda</code> sıfırlanır. Şimdi 50. yıldaki ikinci el değerlerine bakalım:</p>
+              <div class="math-walk">
+                50 yıl sonra A: f(50) = 2.000.000 − 20.000 · 50 = 2.000.000 − 1.000.000 = 1.000.000 TL<br>
+                50 yıl sonra B: g(50) = 1.800.000 − 15.000 · 50 = 1.800.000 − 750.000   = 1.050.000 TL
+              </div>
+              <span class="why-note"><strong>🧠 Neden B Traktörü Avantajlı?</strong> Soru <em>“o günkü traktörün fiyatı bakımından”</em> diye soruyor. 50 yıl sonunda elindeki B traktörü <strong>1.050.000 TL</strong> ederken A traktörü <strong>1.000.000 TL</strong> ediyor (üstelik B'yi başta da daha ucuza almıştın!). Grafiğe de bakarsan 40. yıldan sonra mavi çizgi (B) hep kırmızı çizginin (A) üstünde kalır.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- T3-S4: Thermostat -->
+      <article class="q-card" data-qid="t3q4">
+        <div class="q-head">
+          <div class="q-title"><span class="q-num">3.4</span> Termostat Sıcaklık Toleransı (24°C)</div>
+          <div class="q-meta"><span class="badge">MAT.9.2.3 · s. 6</span><label class="done-label"><input type="checkbox" class="done-cb" /> Tamamlandı</label></div>
+        </div>
+        <div class="q-split">
+          <div>
+            <p class="q-text"><strong>24°C</strong>'ye ayarlanan bir termostat:<br>a) Sıcaklık değerine (<code>x</code>) bağlı sıcaklık toleransını (sapmasını) veren fonksiyonu cebirsel ve grafik temsiliyle ifade et.<br>b) <strong>±1°C</strong> toleransla çalışan bu termostatın uygun çalışma aralığını çözüm stratejini belirterek bul.</p>
+            <div class="steps-grid">
+              <div class="step-box"><div class="step-label">a) Fonksiyon</div><input class="fill-input" placeholder="f(x) = ..." /></div>
+              <div class="step-box"><div class="step-label">b) Eşitsizlik &amp; Aralık</div><input class="fill-input" placeholder="... ≤ x ≤ ..." /></div>
+            </div>
+            <div class="actions-row">
+              <button class="toggle-btn rem" onclick="togglePanel(this,'rem')">📌 Hatırlatma</button>
+              <button class="toggle-btn sol" onclick="togglePanel(this,'sol')">✅ Aydınlatıcı Adım Adım Çözüm</button>
+            </div>
+            <div class="toggle-panel rem-panel"><strong>Sıcaklık toleransı (sapma):</strong> Ortam sıcaklığı <code>x</code>'in ayarlanan <code>24°C</code>'ye olan uzaklığıdır → <code>f(x) = |x − 24|</code>. Bu sapmanın en fazla <code>1°C</code> olması demek <code>|x − 24| ≤ 1</code> demektir.</div>
+          </div>
+          <div class="graph-box">
+            <svg viewBox="0 0 245 155" aria-label="Termostat tolerans grafiği">
+              <rect x="95" y="25" width="50" height="95" fill="#e8f5ee"/>
+              <line x1="20" y1="120" x2="230" y2="120" stroke="#14362c" stroke-width="1.4"/>
+              <line x1="35" y1="15" x2="35" y2="132" stroke="#14362c" stroke-width="1.4"/>
+              <polyline points="35,35 120,120 205,35" fill="none" stroke="#c58f2f" stroke-width="2.5"/>
+              <circle cx="35" cy="35" r="3.4" fill="#14362c"/>
+              <circle cx="120" cy="120" r="3.6" fill="#14362c"/>
+              <text x="16" y="38" font-size="8.2" fill="#14362c" font-weight="bold">24</text>
+              <text x="114" y="133" font-size="8.5" fill="#14362c" font-weight="bold">24</text>
+              <text x="90" y="133" font-size="7.8" fill="#1b6f4f">23</text>
+              <text x="140" y="133" font-size="7.8" fill="#1b6f4f">25</text>
+              <text x="40" y="16" font-size="8" fill="#14362c" font-weight="bold">Tolerans (°C)</text>
+              <text x="166" y="146" font-size="8" fill="#14362c" font-weight="bold">Sıcaklık (°C)</text>
+            </svg>
+            <div class="graph-cap">f(x) = |x − 24| ve [23, 25] aralığı</div>
+          </div>
+
+          <div class="toggle-panel sol-panel">
+            <div class="aha-box">
+              <strong>💡 Aydınlanma Anı:</strong> Klimayı <strong>24°C</strong>'ye kurdun ve cihaz “1 derece aşağıya veya 1 derece yukarıya kadar idare ederim” diyor. Hiç işlem yapmasan bile 24'ten 1 çıkarıp <strong>23°C</strong>, 1 ekleyip <strong>25°C</strong> olduğunu anında görürsün! Şimdi bu günlük hayat gerçeğini MEB'in istediği matematik diline dökelim:
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 1 (a şıkkı)</span> Sapma Fonksiyonu ve Grafiği</div>
+              <div class="math-walk">
+                f(x) = |x − 24|<br>
+                • x = 24°C iken sapma: |24 − 24| = 0°C  → V'nin tepesi (24, 0)<br>
+                • x = 0°C iken sapma : |0 − 24|  = 24°C → y eksenini kestiği yer (0, 24)
+              </div>
+            </div>
+
+            <div class="deep-step">
+              <div class="deep-step-head"><span class="step-badge">Adım 2 (b şıkkı)</span> İki Farklı Çözüm Stratejisi (İkisini de Öğren!)</div>
+              <p style="margin:4px 0"><strong>Strateji 1 (Kısa Sandviç Yöntemi):</strong> Sapma en fazla 1 olacaksa <code>x − 24</code> sayısı <code>−1</code> ile <code>+1</code> arasında sıkışmıştır:</p>
+              <div class="math-walk">
+                |x − 24| ≤ 1   ⇒   −1 ≤ x − 24 ≤ 1<br>
+                Ortadaki −24'ü yok etmek için üç tarafa da +24 ekle:<br>
+                −1 + 24 ≤ x ≤ 1 + 24   ⇒   23 ≤ x ≤ 25
+              </div>
+              <p style="margin:6px 0 4px"><strong>Strateji 2 (MEB Cevap Anahtarındaki Parçalı Yöntem):</strong> 24'ün sağı ve solu diye ikiye ayırırız:</p>
+              <div class="math-walk">
+                • Oda 24 ve üstüyse (x ≥ 24): f(x) = x − 24 ≤ 1  ⇒  x ≤ 25  →  24 ≤ x ≤ 25<br>
+                • Oda 24'ün altıysa (x &lt; 24): f(x) = 24 − x ≤ 1  ⇒  23 ≤ x  →  23 ≤ x &lt; 24<br>
+                • İkisini birleştirince: 23 ≤ x ≤ 25  (yani [23, 25] °C aralığı!)
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Render 9 linear graphs with exact MEB coordinate markers (MAT.9.2.1 p.4)
+    const linearData = [
+      { id: 1, name: 'g', pts: [[-1.3,-2.6],[1.3,2.6]], marks: [[1,2],[-1,-2]] },
+      { id: 2, name: 'h', pts: [[-2.6,1.3],[2.6,-1.3]], marks: [[-2,1],[2,-1]] },
+      { id: 3, name: 'k', pts: [[-2.2,2.2],[2.2,-2.2]], marks: [[-1,1],[1,-1]] },
+      { id: 4, name: 'l', pts: [[-2.7,-0.7],[0.8,2.8]], marks: [[-2,0],[0,2]] },
+      { id: 5, name: 'm', pts: [[-1.1,-3.3],[1.1,3.3]], marks: [[1,3],[-1,-3]] },
+      { id: 6, name: 'n', pts: [[-2.6,-1.3],[2.6,1.3]], marks: [[2,1],[-2,-1]] },
+      { id: 7, name: 's', pts: [[-0.3,-3.45],[2.4,0.6]], marks: [[2,0],[0,-3]] },
+      { id: 8, name: 't', pts: [[-2.2,-1.2],[1.8,2.8]], marks: [[-1,0],[0,1]] },
+      { id: 9, name: 'v', pts: [[-2.7,0.7],[0.8,-2.8]], marks: [[-2,0],[0,-2]] }
+    ];
+    function makeLinearNine() {
+      const box = document.getElementById('linear-nine');
+      if (!box) return;
+      box.innerHTML = linearData.map(d => {
+        const sx = 20, sy = 20, ox = 80, oy = 76;
+        const x1 = ox + d.pts[0][0]*sx, y1 = oy - d.pts[0][1]*sy;
+        const x2 = ox + d.pts[1][0]*sx, y2 = oy - d.pts[1][1]*sy;
+        let grid = '';
+        for (let i=-3;i<=3;i++) {
+          grid += `<line x1="${ox+i*sx}" y1="10" x2="${ox+i*sx}" y2="142" stroke="#e6ece9" stroke-width="1"/>`;
+          grid += `<line x1="14" y1="${oy-i*sy}" x2="146" y2="${oy-i*sy}" stroke="#e6ece9" stroke-width="1"/>`;
+        }
+        let guides = '';
+        (d.marks || []).forEach(([mx, my]) => {
+          const px = ox + mx*sx, py = oy - my*sy;
+          if (mx !== 0 && my !== 0) {
+            guides += `<line x1="${px}" y1="${oy}" x2="${px}" y2="${py}" stroke="#64748b" stroke-dasharray="2 2" stroke-width="0.9"/>`;
+            guides += `<line x1="${ox}" y1="${py}" x2="${px}" y2="${py}" stroke="#64748b" stroke-dasharray="2 2" stroke-width="0.9"/>`;
+          }
+          guides += `<circle cx="${px}" cy="${py}" r="2.2" fill="#14362c"/>`;
+          if (mx !== 0) guides += `<text x="${px-4}" y="${oy + (my>=0?10:-3)}" font-size="7.5" fill="#14362c" font-weight="bold">${mx}</text>`;
+          if (my !== 0) guides += `<text x="${ox + (mx>=0?-11:3)}" y="${py+3}" font-size="7.5" fill="#14362c" font-weight="bold">${my}</text>`;
+        });
+        return `<div class="mini-graph-card"><span class="mini-graph-num">${d.id}</span>
+          <svg viewBox="0 0 160 152">${grid}
+            <line x1="12" y1="${oy}" x2="148" y2="${oy}" stroke="#14362c" stroke-width="1.3"/>
+            <line x1="${ox}" y1="8" x2="${ox}" y2="144" stroke="#14362c" stroke-width="1.3"/>
+            ${guides}
+            <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#c0392b" stroke-width="2.2"/>
+            <text x="${ox+4}" y="16" font-size="8.5" fill="#14362c" font-weight="bold">y</text>
+            <text x="142" y="${oy-4}" font-size="8.5" fill="#14362c" font-weight="bold">x</text>
+            <text x="130" y="140" font-size="9.5" fill="#c0392b" font-weight="bold">${d.name}</text>
+          </svg></div>`;
+      }).join('');
+    }
+
+    // Render 9 absolute value graphs with clear markers (MAT.9.2.2 p.4)
+    const absData = [
+      { id: 1, name: 'g', vx: 3, vy: 3, dir: -1, xlbls: [3, 6], ylbls: [3] },
+      { id: 2, name: 'h', vx: 3, vy: 3, dir: 1,  xlbls: [3],    ylbls: [3, 6] },
+      { id: 3, name: 'k', vx: 3, vy: 0, dir: 1,  xlbls: [3],    ylbls: [3] },
+      { id: 4, name: 'l', vx: 3, vy: -3, dir: -1,xlbls: [3],    ylbls: [-3, -6] },
+      { id: 5, name: 'm', vx: 3, vy: 0, dir: -1, xlbls: [3],    ylbls: [-3] },
+      { id: 6, name: 'n', vx: 3, vy: -3, dir: 1, xlbls: [3, 6], ylbls: [-3] },
+      { id: 7, name: 's', vx: -3, vy: 0, dir: 1, xlbls: [-3],   ylbls: [3] },
+      { id: 8, name: 't', vx: -3, vy: -3, dir: 1,xlbls: [-6,-3],ylbls: [-3] },
+      { id: 9, name: 'v', vx: -3, vy: 3, dir: 1, xlbls: [-3],   ylbls: [3, 6] }
+    ];
+    function makeAbsNine() {
+      const box = document.getElementById('abs-nine');
+      if (!box) return;
+      box.innerHTML = absData.map(d => {
+        const s = 9, ox = 78, oy = 75;
+        const pts = [];
+        for (let x = -7; x <= 7; x += 0.5) {
+          const y = d.dir * Math.abs(x - d.vx) + d.vy;
+          if (y >= -6.6 && y <= 6.6) pts.push(`${ox+x*s},${oy-y*s}`);
+        }
+        let grid = '';
+        for (let i=-6;i<=6;i+=3) {
+          grid += `<line x1="${ox+i*s}" y1="12" x2="${ox+i*s}" y2="138" stroke="#e2e8e5" stroke-width="1"/>`;
+          grid += `<line x1="15" y1="${oy-i*s}" x2="145" y2="${oy-i*s}" stroke="#e2e8e5" stroke-width="1"/>`;
+        }
+        const tx = ox + d.vx*s, ty = oy - d.vy*s;
+        let guides = '';
+        if (d.vx !== 0 && d.vy !== 0) {
+          guides += `<line x1="${tx}" y1="${oy}" x2="${tx}" y2="${ty}" stroke="#64748b" stroke-dasharray="2 2" stroke-width="0.9"/>`;
+          guides += `<line x1="${ox}" y1="${ty}" x2="${tx}" y2="${ty}" stroke="#64748b" stroke-dasharray="2 2" stroke-width="0.9"/>`;
+        }
+        (d.xlbls || []).forEach(xl => {
+          guides += `<text x="${ox + xl*s - 4}" y="${oy + 10}" font-size="7.3" fill="#14362c" font-weight="bold">${xl}</text>`;
+        });
+        (d.ylbls || []).forEach(yl => {
+          guides += `<text x="${ox - 13}" y="${oy - yl*s + 3}" font-size="7.3" fill="#14362c" font-weight="bold">${yl}</text>`;
+        });
+        return `<div class="mini-graph-card"><span class="mini-graph-num">${d.id}</span>
+          <svg viewBox="0 0 160 150">${grid}
+            <line x1="14" y1="${oy}" x2="146" y2="${oy}" stroke="#14362c" stroke-width="1.3"/>
+            <line x1="${ox}" y1="10" x2="${ox}" y2="140" stroke="#14362c" stroke-width="1.3"/>
+            ${guides}
+            <polyline points="${pts.join(' ')}" fill="none" stroke="#c0392b" stroke-width="2.2"/>
+            <circle cx="${tx}" cy="${ty}" r="2.8" fill="#14362c"/>
+            <text x="130" y="138" font-size="9.5" fill="#c0392b" font-weight="bold">${d.name}</text>
+          </svg></div>`;
+      }).join('');
+    }
+    makeLinearNine();
+    makeAbsNine();
+
+    // Toggles
+    function togglePanel(btn, type) {
+      const card = btn.closest('.q-card');
+      const panel = card.querySelector(`.${type}-panel`);
+      if (panel) panel.classList.toggle('open');
+    }
+    function toggleSvg(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const shown = el.style.display !== 'none';
+      el.style.display = shown ? 'none' : 'inline';
+      btn.dataset.orig = btn.dataset.orig || btn.textContent;
+      btn.textContent = shown ? btn.dataset.orig : 'Gizle';
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.theme-section').forEach(sec => {
+          sec.classList.toggle('hidden', filter !== 'all' && sec.id !== filter);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Progress (localStorage)
+    const STORAGE_KEY = 'meb3_done_v1';
+    const total = document.querySelectorAll('.q-card').length;
+    function loadDone() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } }
+    function saveDone(m) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(m)); } catch {} }
+    function updateProg() {
+      const c = document.querySelectorAll('.q-card.done').length;
+      document.getElementById('progText').textContent = `${c} / ${total} tamamlandı`;
+      document.getElementById('progFill').style.width = `${Math.round((c / total) * 100)}%`;
+    }
+    const doneMap = loadDone();
+    document.querySelectorAll('.q-card').forEach(card => {
+      const cb = card.querySelector('.done-cb');
+      const id = card.dataset.qid;
+      if (doneMap[id]) { cb.checked = true; card.classList.add('done'); }
+      cb.addEventListener('change', () => {
+        card.classList.toggle('done', cb.checked);
+        doneMap[id] = cb.checked;
+        saveDone(doneMap);
+        updateProg();
+      });
+    });
+    updateProg();
+
+    // =========================================================
+    // POMODORO TIMER (25 min Study / 10 min Break)
+    // =========================================================
+    (function initPomodoro() {
+      const STUDY_SEC = 25 * 60;
+      const BREAK_SEC = 10 * 60;
+      const POMO_PREF_KEY = 'meb3_pomo_prefs_v1';
+
+      const pill = document.getElementById('pomoPill');
+      const pillIcon = document.getElementById('pomoPillIcon');
+      const pillTime = document.getElementById('pomoPillTime');
+      const popover = document.getElementById('pomoPopover');
+      const wrap = document.getElementById('pomoWrap');
+      const btnModeStudy = document.getElementById('pomoModeStudy');
+      const btnModeBreak = document.getElementById('pomoModeBreak');
+      const timeText = document.getElementById('pomoTimeText');
+      const subText = document.getElementById('pomoSubText');
+      const startBtn = document.getElementById('pomoStartBtn');
+      const resetBtn = document.getElementById('pomoResetBtn');
+      const countText = document.getElementById('pomoCountText');
+      const soundBtn = document.getElementById('pomoSoundBtn');
+      const alertBox = document.getElementById('pomoAlert');
+      const alertMsg = document.getElementById('pomoAlertMsg');
+      const nextBtn = document.getElementById('pomoNextBtn');
+      const toast = document.getElementById('pomoToast');
+      const toastTitle = document.getElementById('pomoToastTitle');
+      const toastBody = document.getElementById('pomoToastBody');
+      const toastNextBtn = document.getElementById('pomoToastNextBtn');
+      const toastClose = document.getElementById('pomoToastClose');
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      function loadPrefs() {
+        try {
+          const p = JSON.parse(localStorage.getItem(POMO_PREF_KEY) || '{}');
+          return {
+            sound: p.sound !== false,
+            count: p.date === todayStr ? (p.count || 0) : 0
+          };
+        } catch {
+          return { sound: true, count: 0 };
+        }
+      }
+      function savePrefs() {
+        try {
+          localStorage.setItem(POMO_PREF_KEY, JSON.stringify({
+            sound: soundOn,
+            count: completedCount,
+            date: todayStr
+          }));
+        } catch {}
+      }
+
+      const prefs = loadPrefs();
+      let soundOn = prefs.sound;
+      let completedCount = prefs.count;
+      let mode = 'study'; // 'study' | 'break'
+      let remaining = STUDY_SEC;
+      let running = false;
+      let finishedWaiting = false;
+      let endTimestamp = null;
+      let timerId = null;
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!soundOn) return null;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      function strikeBell(ctx, freq, startTime, duration, peakGain) {
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, startTime);
+        // Warm octave harmonic gives a calm desk-bell timbre without harshness
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.24, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+        osc1.connect(gain);
+        osc2.connect(g2);
+        g2.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc1.start(startTime);
+        osc2.start(startTime);
+        osc1.stop(startTime + duration + 0.05);
+        osc2.stop(startTime + duration + 0.05);
+      }
+
+      function playChime(kind) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + 0.02;
+        if (kind === 'studyEnd') {
+          // Soft, gentle chime (student is right in front of screen)
+          strikeBell(ctx, 523.25, now, 1.0, 0.14);        // C5
+          strikeBell(ctx, 659.25, now + 0.20, 1.1, 0.15); // E5
+          strikeBell(ctx, 783.99, now + 0.40, 1.4, 0.16); // G5
+        } else if (kind === 'breakEnd') {
+          // Noticeably louder, resonant two-phrase Zen bell (audible away from desk, zero stress)
+          strikeBell(ctx, 659.25, now, 1.25, 0.36);        // E5
+          strikeBell(ctx, 783.99, now + 0.22, 1.35, 0.40); // G5
+          strikeBell(ctx, 1046.50, now + 0.46, 1.75, 0.44);// C6
+          // Second warm reminder chime after a calm breath
+          strikeBell(ctx, 783.99, now + 1.45, 1.35, 0.40); // G5
+          strikeBell(ctx, 1046.50, now + 1.70, 2.00, 0.46);// C6
+        }
+      }
+
+      function fmt(sec) {
+        const s = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function hideNotifications() {
+        finishedWaiting = false;
+        alertBox.classList.remove('show');
+        toast.classList.remove('show');
+      }
+
+      function render() {
+        const t = fmt(remaining);
+        timeText.textContent = t;
+        pillTime.textContent = t;
+        pillIcon.textContent = mode === 'study' ? '🍅' : '☕';
+
+        pill.classList.toggle('running', running);
+        pill.classList.toggle('break-mode', mode === 'break' && !finishedWaiting);
+        pill.classList.toggle('finished', finishedWaiting);
+
+        btnModeStudy.classList.toggle('active', mode === 'study');
+        btnModeBreak.classList.toggle('active', mode === 'break');
+
+        subText.textContent = mode === 'study'
+          ? (running ? 'Odaklanma zamanı — takılırsan ipucu açabilirsin.' : 'Acele yok; kendi hızında odaklan.')
+          : (running ? 'Zihnini dinlendir, su iç, ekrandan biraz uzaklaş.' : '10 dakikalık dinlenme molası hazır.');
+
+        startBtn.textContent = running ? '⏸ Duraklat' : (remaining === (mode === 'study' ? STUDY_SEC : BREAK_SEC) ? '▶ Başlat' : '▶ Devam Et');
+        countText.textContent = `🍅 Bugün: ${completedCount} tur`;
+        soundBtn.textContent = soundOn ? '🔔 Ses Açık' : '🔕 Sessiz';
+      }
+
+      function stopInterval() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        running = false;
+        endTimestamp = null;
+      }
+
+      function onPeriodComplete() {
+        stopInterval();
+        remaining = 0;
+        finishedWaiting = true;
+
+        if (mode === 'study') {
+          completedCount += 1;
+          savePrefs();
+          playChime('studyEnd');
+          const msg = '🎉 25 dakika doldu! Çözümünü tamamladıysan zihnini dinlendirme vakti.';
+          const btnLabel = '☕ 10 dk Molayı Başlat';
+          alertMsg.textContent = msg;
+          nextBtn.textContent = btnLabel;
+          toastTitle.textContent = '🍅 Çalışma Turu Tamamlandı!';
+          toastBody.textContent = msg;
+          toastNextBtn.textContent = btnLabel;
+        } else {
+          playChime('breakEnd');
+          const msg = '🔔 10 dakikalık ara bitti! Dinlendiysen yeni 25 dakikalık tura başlayabiliriz.';
+          const btnLabel = '🍅 25 dk Çalışmaya Dön';
+          alertMsg.textContent = msg;
+          nextBtn.textContent = btnLabel;
+          toastTitle.textContent = '☕ Mola Süresi Bitti';
+          toastBody.textContent = msg;
+          toastNextBtn.textContent = btnLabel;
+        }
+
+        alertBox.classList.add('show');
+        if (!popover.classList.contains('open')) {
+          toast.classList.add('show');
+        }
+        render();
+      }
+
+      function tick() {
+        if (!running || !endTimestamp) return;
+        const diffSec = (endTimestamp - Date.now()) / 1000;
+        if (diffSec <= 0) {
+          onPeriodComplete();
+        } else {
+          remaining = diffSec;
+          render();
+        }
+      }
+
+      function startTimer() {
+        ensureAudio();
+        if (remaining <= 0) {
+          remaining = mode === 'study' ? STUDY_SEC : BREAK_SEC;
+        }
+        hideNotifications();
+        running = true;
+        endTimestamp = Date.now() + remaining * 1000;
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(tick, 250);
+        render();
+      }
+
+      function pauseTimer() {
+        if (running && endTimestamp) {
+          remaining = Math.max(0, (endTimestamp - Date.now()) / 1000);
+        }
+        stopInterval();
+        render();
+      }
+
+      function switchMode(newMode, autoStart) {
+        stopInterval();
+        hideNotifications();
+        mode = newMode;
+        remaining = mode === 'study' ? STUDY_SEC : BREAK_SEC;
+        render();
+        if (autoStart) startTimer();
+      }
+
+      pill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = popover.classList.toggle('open');
+        pill.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) toast.classList.remove('show');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) {
+          popover.classList.remove('open');
+          pill.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          popover.classList.remove('open');
+          pill.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      btnModeStudy.addEventListener('click', () => switchMode('study', false));
+      btnModeBreak.addEventListener('click', () => switchMode('break', false));
+
+      startBtn.addEventListener('click', () => {
+        if (running) pauseTimer();
+        else startTimer();
+      });
+
+      resetBtn.addEventListener('click', () => switchMode(mode, false));
+
+      function advanceToNextPhase() {
+        const target = mode === 'study' ? 'break' : 'study';
+        switchMode(target, true);
+      }
+      nextBtn.addEventListener('click', advanceToNextPhase);
+      toastNextBtn.addEventListener('click', advanceToNextPhase);
+      toastClose.addEventListener('click', () => toast.classList.remove('show'));
+
+      soundBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        savePrefs();
+        if (soundOn) {
+          const ctx = ensureAudio();
+          if (ctx) strikeBell(ctx, 659.25, ctx.currentTime + 0.01, 0.45, 0.12);
+        }
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
